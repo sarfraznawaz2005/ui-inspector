@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Drawing.Drawing2D;
 using System.IO;
 using System.Threading;
 using DrawingColor     = System.Drawing.Color;
@@ -29,6 +30,14 @@ namespace UIInspector.Inspection
         private const int PaddingPx     = 8;
         private const int BorderWidthPx = 2;
         private const int MinSizePx     = 10;
+
+        /// <summary>
+        /// Longest edge (in pixels) that a saved screenshot may have. Anything larger
+        /// is downscaled before saving. Vision models bill by pixel area, not file
+        /// bytes, so capping resolution is what actually reduces the token cost of the
+        /// image — a crop captured on a HiDPI display is normalized back toward 1×.
+        /// </summary>
+        private const int MaxLongEdgePx = 1400;
 
         // =====================================================================
         // Sequence counter
@@ -120,7 +129,7 @@ namespace UIInspector.Inspection
             string filename = BuildFilename();
             string fullPath = Path.Combine(screenshotFolder, filename);
 
-            bitmap.Save(fullPath, System.Drawing.Imaging.ImageFormat.Png);
+            SaveDownscaled(bitmap, fullPath);
 
             Debug.WriteLine($"[ScreenshotCapture] Saved {fullPath}");
             return Path.GetFullPath(fullPath);
@@ -229,7 +238,7 @@ namespace UIInspector.Inspection
             EnsureFolder(screenshotFolder);
             string filename = BuildFilename();
             string fullPath = Path.Combine(screenshotFolder, filename);
-            bitmap.Save(fullPath, System.Drawing.Imaging.ImageFormat.Png);
+            SaveDownscaled(bitmap, fullPath);
             Debug.WriteLine($"[ScreenshotCapture] Saved {fullPath}");
             return Path.GetFullPath(fullPath);
         }
@@ -270,6 +279,85 @@ namespace UIInspector.Inspection
                 borderTop    + inset,
                 Math.Max(borderWidth  - BorderWidthPx, 1),
                 Math.Max(borderHeight - BorderWidthPx, 1)));
+        }
+
+        /// <summary>
+        /// Saves <paramref name="bitmap"/> as a PNG at <paramref name="fullPath"/>,
+        /// downscaling it first when it exceeds <see cref="MaxLongEdgePx"/> or was
+        /// captured on a HiDPI (>1×) display. Vision models charge by pixel area, so
+        /// shrinking oversized / HiDPI crops directly cuts the token cost of the image
+        /// while keeping UI text legible. Runs in-process (no external tools) and takes
+        /// only a few milliseconds — comfortably inside the window the user spends in
+        /// the query dialog.
+        /// </summary>
+        private static void SaveDownscaled(DrawingBitmap bitmap, string fullPath)
+        {
+            DrawingBitmap toSave = DownscaleForTokens(bitmap);
+            try
+            {
+                toSave.Save(fullPath, System.Drawing.Imaging.ImageFormat.Png);
+            }
+            finally
+            {
+                if (!ReferenceEquals(toSave, bitmap))
+                    toSave.Dispose();
+            }
+        }
+
+        /// <summary>
+        /// Returns a downscaled copy of <paramref name="source"/> when it is larger
+        /// than <see cref="MaxLongEdgePx"/> on its longest edge, or when the display is
+        /// scaled above 100% (so a HiDPI capture is normalized back toward 1×). Takes
+        /// the more aggressive of the two factors and never upscales. When no scaling is
+        /// needed the original bitmap is returned unchanged (caller checks by reference).
+        /// </summary>
+        private static DrawingBitmap DownscaleForTokens(DrawingBitmap source)
+        {
+            double dpiScale = GetDpiScale();
+            int    longEdge = Math.Max(source.Width, source.Height);
+
+            double dpiFactor  = dpiScale > 1.0 ? 1.0 / dpiScale : 1.0;
+            double edgeFactor = longEdge > MaxLongEdgePx ? (double)MaxLongEdgePx / longEdge : 1.0;
+            double scale      = Math.Min(dpiFactor, edgeFactor);
+
+            if (scale >= 0.999)
+                return source; // already small enough — save as-is
+
+            int newW = Math.Max((int)Math.Round(source.Width  * scale), MinSizePx);
+            int newH = Math.Max((int)Math.Round(source.Height * scale), MinSizePx);
+
+            var dest = new DrawingBitmap(newW, newH);
+            dest.SetResolution(96, 96);
+            using (var g = DrawingGraphics.FromImage(dest))
+            {
+                g.InterpolationMode  = InterpolationMode.HighQualityBicubic;
+                g.PixelOffsetMode    = PixelOffsetMode.HighQuality;
+                g.SmoothingMode      = SmoothingMode.HighQuality;
+                g.CompositingQuality = CompositingQuality.HighQuality;
+                g.DrawImage(source, new DrawingRectangle(0, 0, newW, newH));
+            }
+
+            Debug.WriteLine($"[ScreenshotCapture] Downscaled {source.Width}x{source.Height} " +
+                            $"-> {newW}x{newH} (dpi {dpiScale:0.##}x, scale {scale:0.###})");
+            return dest;
+        }
+
+        /// <summary>
+        /// Reads the primary display's scale factor (1.0 = 100%, 1.5 = 150%, …). Used to
+        /// normalize HiDPI captures back toward 1× so identical UI does not cost extra
+        /// tokens just because the user runs a scaled display. Falls back to 1.0 on error.
+        /// </summary>
+        private static double GetDpiScale()
+        {
+            try
+            {
+                using var g = DrawingGraphics.FromHwnd(IntPtr.Zero);
+                return g.DpiX / 96.0;
+            }
+            catch
+            {
+                return 1.0;
+            }
         }
 
         /// <summary>

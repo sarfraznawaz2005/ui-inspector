@@ -216,7 +216,7 @@
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 313,
+      "line": 401,
       "symbol": "ParseColor",
       "type": "function"
     },
@@ -286,7 +286,7 @@
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 61,
+      "line": 70,
       "symbol": "CaptureElement",
       "type": "function"
     },
@@ -400,6 +400,12 @@
       "file": "Inspection/AutomationInspector.cs",
       "line": 287,
       "symbol": "GetProcessName",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 350,
+      "symbol": "GetDpiScale",
       "type": "function"
     },
     {
@@ -564,7 +570,7 @@
   "rectangle": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 222,
+      "line": 231,
       "symbol": "DrawingRectangle",
       "type": "function"
     },
@@ -584,7 +590,7 @@
   "cleanup": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 135,
+      "line": 144,
       "symbol": "CleanupOldScreenshots",
       "type": "function"
     },
@@ -610,7 +616,7 @@
   "build": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 279,
+      "line": 367,
       "symbol": "BuildFilename",
       "type": "function"
     },
@@ -672,7 +678,7 @@
   "ensure": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 299,
+      "line": 387,
       "symbol": "EnsureFolder",
       "type": "function"
     },
@@ -704,7 +710,7 @@
   "color": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 313,
+      "line": 401,
       "symbol": "ParseColor",
       "type": "function"
     },
@@ -926,7 +932,7 @@
   "highlight": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 246,
+      "line": 255,
       "symbol": "DrawHighlightBorder",
       "type": "function"
     },
@@ -1890,8 +1896,14 @@
   "save": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 189,
+      "line": 198,
       "symbol": "CropAndSave",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 293,
+      "symbol": "SaveDownscaled",
       "type": "function"
     },
     {
@@ -1997,72 +2009,34 @@
       "type": "function"
     }
   ],
-  "capture": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 61,
-      "symbol": "CaptureElement",
-      "type": "function"
-    },
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 171,
-      "symbol": "CaptureFullVirtualScreen",
-      "type": "function"
-    }
-  ],
-  "old": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 135,
-      "symbol": "CleanupOldScreenshots",
-      "type": "function"
-    }
-  ],
-  "screenshots": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 135,
-      "symbol": "CleanupOldScreenshots",
-      "type": "function"
-    }
-  ],
-  "full": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 171,
-      "symbol": "CaptureFullVirtualScreen",
-      "type": "function"
-    }
-  ],
   "virtual": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 171,
+      "line": 180,
       "symbol": "CaptureFullVirtualScreen",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 335,
+      "line": 423,
       "symbol": "SystemInformation_VirtualScreenLeft",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 336,
+      "line": 424,
       "symbol": "SystemInformation_VirtualScreenTop",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 337,
+      "line": 425,
       "symbol": "SystemInformation_VirtualScreenWidth",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 338,
+      "line": 426,
       "symbol": "SystemInformation_VirtualScreenHeight",
       "type": "function"
     },
@@ -2076,31 +2050,31 @@
   "screen": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 171,
+      "line": 180,
       "symbol": "CaptureFullVirtualScreen",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 335,
+      "line": 423,
       "symbol": "SystemInformation_VirtualScreenLeft",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 336,
+      "line": 424,
       "symbol": "SystemInformation_VirtualScreenTop",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 337,
+      "line": 425,
       "symbol": "SystemInformation_VirtualScreenWidth",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 338,
+      "line": 426,
       "symbol": "SystemInformation_VirtualScreenHeight",
       "type": "function"
     },
@@ -2117,84 +2091,28 @@
       "type": "function"
     }
   ],
-  "crop": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 189,
-      "symbol": "CropAndSave",
-      "type": "function"
-    }
-  ],
-  "and": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 189,
-      "symbol": "CropAndSave",
-      "type": "function"
-    }
-  ],
-  "drawing": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 222,
-      "symbol": "DrawingRectangle",
-      "type": "function"
-    }
-  ],
-  "draw": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 246,
-      "symbol": "DrawHighlightBorder",
-      "type": "function"
-    }
-  ],
-  "border": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 246,
-      "symbol": "DrawHighlightBorder",
-      "type": "function"
-    }
-  ],
-  "filename": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 279,
-      "symbol": "BuildFilename",
-      "type": "function"
-    }
-  ],
-  "folder": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 299,
-      "symbol": "EnsureFolder",
-      "type": "function"
-    }
-  ],
   "system": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 335,
+      "line": 423,
       "symbol": "SystemInformation_VirtualScreenLeft",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 336,
+      "line": 424,
       "symbol": "SystemInformation_VirtualScreenTop",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 337,
+      "line": 425,
       "symbol": "SystemInformation_VirtualScreenWidth",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 338,
+      "line": 426,
       "symbol": "SystemInformation_VirtualScreenHeight",
       "type": "function"
     },
@@ -2202,64 +2120,6 @@
       "file": "Picker/SpotPicker.cs",
       "line": 465,
       "symbol": "RestoreSystemCursors",
-      "type": "function"
-    }
-  ],
-  "information": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 335,
-      "symbol": "SystemInformation_VirtualScreenLeft",
-      "type": "function"
-    },
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 336,
-      "symbol": "SystemInformation_VirtualScreenTop",
-      "type": "function"
-    },
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 337,
-      "symbol": "SystemInformation_VirtualScreenWidth",
-      "type": "function"
-    },
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 338,
-      "symbol": "SystemInformation_VirtualScreenHeight",
-      "type": "function"
-    }
-  ],
-  "left": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 335,
-      "symbol": "SystemInformation_VirtualScreenLeft",
-      "type": "function"
-    }
-  ],
-  "top": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 336,
-      "symbol": "SystemInformation_VirtualScreenTop",
-      "type": "function"
-    }
-  ],
-  "width": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 337,
-      "symbol": "SystemInformation_VirtualScreenWidth",
-      "type": "function"
-    }
-  ],
-  "height": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 338,
-      "symbol": "SystemInformation_VirtualScreenHeight",
       "type": "function"
     }
   ],
@@ -2792,6 +2652,206 @@
       "file": "Picker/QueryDialog.cs",
       "line": 311,
       "symbol": "BuildHeaderText",
+      "type": "function"
+    }
+  ],
+  "capture": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 70,
+      "symbol": "CaptureElement",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 180,
+      "symbol": "CaptureFullVirtualScreen",
+      "type": "function"
+    }
+  ],
+  "old": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 144,
+      "symbol": "CleanupOldScreenshots",
+      "type": "function"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 144,
+      "symbol": "CleanupOldScreenshots",
+      "type": "function"
+    }
+  ],
+  "full": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 180,
+      "symbol": "CaptureFullVirtualScreen",
+      "type": "function"
+    }
+  ],
+  "crop": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 198,
+      "symbol": "CropAndSave",
+      "type": "function"
+    }
+  ],
+  "and": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 198,
+      "symbol": "CropAndSave",
+      "type": "function"
+    }
+  ],
+  "drawing": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 231,
+      "symbol": "DrawingRectangle",
+      "type": "function"
+    }
+  ],
+  "draw": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 255,
+      "symbol": "DrawHighlightBorder",
+      "type": "function"
+    }
+  ],
+  "border": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 255,
+      "symbol": "DrawHighlightBorder",
+      "type": "function"
+    }
+  ],
+  "downscaled": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 293,
+      "symbol": "SaveDownscaled",
+      "type": "function"
+    }
+  ],
+  "downscale": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 314,
+      "symbol": "DownscaleForTokens",
+      "type": "function"
+    }
+  ],
+  "for": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 314,
+      "symbol": "DownscaleForTokens",
+      "type": "function"
+    }
+  ],
+  "tokens": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 314,
+      "symbol": "DownscaleForTokens",
+      "type": "function"
+    }
+  ],
+  "dpi": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 350,
+      "symbol": "GetDpiScale",
+      "type": "function"
+    }
+  ],
+  "scale": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 350,
+      "symbol": "GetDpiScale",
+      "type": "function"
+    }
+  ],
+  "filename": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 367,
+      "symbol": "BuildFilename",
+      "type": "function"
+    }
+  ],
+  "folder": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 387,
+      "symbol": "EnsureFolder",
+      "type": "function"
+    }
+  ],
+  "information": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 423,
+      "symbol": "SystemInformation_VirtualScreenLeft",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 424,
+      "symbol": "SystemInformation_VirtualScreenTop",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 425,
+      "symbol": "SystemInformation_VirtualScreenWidth",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 426,
+      "symbol": "SystemInformation_VirtualScreenHeight",
+      "type": "function"
+    }
+  ],
+  "left": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 423,
+      "symbol": "SystemInformation_VirtualScreenLeft",
+      "type": "function"
+    }
+  ],
+  "top": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 424,
+      "symbol": "SystemInformation_VirtualScreenTop",
+      "type": "function"
+    }
+  ],
+  "width": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 425,
+      "symbol": "SystemInformation_VirtualScreenWidth",
+      "type": "function"
+    }
+  ],
+  "height": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 426,
+      "symbol": "SystemInformation_VirtualScreenHeight",
       "type": "function"
     }
   ]
