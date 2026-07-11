@@ -94,6 +94,11 @@ namespace UIInspector.Session
             sb.AppendLine($"- **Process**: {elem.ProcessName} ({elem.ProcessType})");
             sb.AppendLine($"- **Screenshot**: `{elem.ScreenshotPath}`");
 
+            if (!string.IsNullOrEmpty(elem.ComponentChain))
+                sb.AppendLine($"- **Component**: {elem.ComponentChain}");
+            if (!string.IsNullOrEmpty(elem.ComponentSource))
+                sb.AppendLine($"- **Source**: {elem.ComponentSource}");
+
             if (!string.IsNullOrEmpty(elem.ParentDescription))
                 sb.AppendLine($"- **Parent**: {elem.ParentDescription}");
 

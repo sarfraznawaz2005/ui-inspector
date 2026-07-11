@@ -9,7 +9,7 @@
 ### `Settings/AppSettings.cs`
 
 **Classes:**
-- `AppSettings` (line 9)
+- `AppSettings` (line 10)
 
 
 ### `Settings/SettingsDialog.cs`

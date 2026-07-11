@@ -57,6 +57,21 @@ namespace UIInspector.Session
         public ProcessType ProcessType { get; set; }
 
         // =====================================================================
+        // Source component (Chromium-family targets only — best effort)
+        // =====================================================================
+
+        /// <summary>
+        /// React component ancestry (e.g. "App > Layout > Button") resolved via
+        /// the Chrome DevTools Protocol, when a debug port was reachable and the
+        /// page is a React dev build. Empty when unavailable — this is opportunistic
+        /// enrichment, not a guaranteed field. See <see cref="Inspection.Cdp.ReactComponentResolver"/>.
+        /// </summary>
+        public string ComponentChain { get; set; } = "";
+
+        /// <summary>Source file/line backing the resolved component, e.g. "src/Button.tsx:42:10". Empty when unavailable.</summary>
+        public string ComponentSource { get; set; } = "";
+
+        // =====================================================================
         // Screenshot
         // =====================================================================
 

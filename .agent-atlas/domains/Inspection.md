@@ -1,8 +1,8 @@
 # Domain: Inspection
 
 **Directory:** `Inspection`
-**Files:** 5
-**Symbols:** 39
+**Files:** 9
+**Symbols:** 52
 
 ## Files
 
@@ -16,6 +16,41 @@
 - `GetBoolProperty` (line 226)
 - `TryGetNameFromChildren` (line 244)
 - `GetProcessName` (line 287)
+
+
+### `Inspection/Cdp/CdpDiscovery.cs`
+
+**Functions:**
+- `FindBestTargetAsync` (line 38)
+- `TryListTargetsAsync` (line 55)
+- `PickBestTarget` (line 83)
+
+
+### `Inspection/Cdp/CdpModels.cs`
+
+**Classes:**
+- `CdpTarget` (line 9)
+
+
+### `Inspection/Cdp/CdpWebSocketClient.cs`
+
+**Classes:**
+- `CdpWebSocketClient` (line 23)
+
+**Functions:**
+- `ConnectAsync` (line 28)
+- `SendAsync` (line 36)
+- `ReceiveFullMessageAsync` (line 70)
+- `DisposeAsync` (line 89)
+
+
+### `Inspection/Cdp/ReactComponentResolver.cs`
+
+**Functions:**
+- `TryResolveAsync` (line 90)
+- `ComputeViewportPointAsync` (line 122)
+- `IsChromiumFamily` (line 181)
+- `GetTopLevelWindowTitle` (line 266)
 
 
 ### `Inspection/ElementInfo.cs`

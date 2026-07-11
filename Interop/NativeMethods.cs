@@ -308,6 +308,12 @@ namespace UIInspector.Interop
         [DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
         public static extern int GetClassName(IntPtr hWnd, System.Text.StringBuilder lpClassName, int nMaxCount);
 
+        /// <summary>Retrieves the handle to the ancestor of the specified window. Use GA_ROOT (2) for the top-level owner window.</summary>
+        [DllImport("user32.dll")]
+        public static extern IntPtr GetAncestor(IntPtr hwnd, uint gaFlags);
+
+        public const uint GA_ROOT = 2;
+
         /// <summary>
         /// Retrieves the dimensions of the bounding rectangle of the specified window.
         /// </summary>

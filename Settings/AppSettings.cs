@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 
 namespace UIInspector.Settings
@@ -87,5 +88,20 @@ namespace UIInspector.Settings
         /// The border is always fully opaque.
         /// </summary>
         public double HighlightOpacity { get; set; } = 0.3;
+
+        // =====================================================================
+        // Chrome DevTools Protocol enrichment (React component resolution)
+        // =====================================================================
+
+        /// <summary>
+        /// Ports to probe for an already-open Chrome DevTools Protocol debugger
+        /// when picking an element inside a Chromium/Electron/WebView2 process
+        /// (see <see cref="Inspection.Cdp.ReactComponentResolver"/>). 9222 is the
+        /// near-universal <c>--remote-debugging-port</c> convention; add more here
+        /// if a target app you inspect regularly uses a different one. This is
+        /// purely opportunistic — when no port responds, picking falls back to
+        /// the normal UI Automation output with no visible change.
+        /// </summary>
+        public List<int> CdpDebugPorts { get; set; } = new() { 9222 };
     }
 }

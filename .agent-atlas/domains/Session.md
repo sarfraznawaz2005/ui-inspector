@@ -18,8 +18,8 @@
 - `ExportToClipboard` (line 24)
 - `ExportSingleToClipboard` (line 54)
 - `AppendElement` (line 72)
-- `SetClipboardWithRetry` (line 124)
-- `TruncateName` (line 139)
+- `SetClipboardWithRetry` (line 129)
+- `TruncateName` (line 144)
 
 
 ### `Session/InspectionSession.cs`

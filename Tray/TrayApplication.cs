@@ -2,10 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Automation;
 using System.Windows.Forms;
 using UIInspector.Hotkeys;
 using UIInspector.Inspection;
+using UIInspector.Inspection.Cdp;
 using UIInspector.Picker;
 using UIInspector.Session;
 using UIInspector.Settings;
@@ -280,6 +283,18 @@ namespace UIInspector.Tray
                 // ----------------------------------------------------------
                 ProcessType processType = ProcessDetector.Detect(elementInfo.ProcessId);
 
+                // Best-effort: for Chromium/Electron/WebView2 targets, try to resolve
+                // the backing React component (name chain + source file) via CDP.
+                // Kicked off now (not awaited) so it runs in the background while the
+                // screenshot is captured and the query dialog is open — by the time
+                // the user finishes typing, the result is usually already in hand.
+                // Silently yields null when no debug port is open, the page isn't a
+                // React dev build, or anything else about the opportunistic path fails.
+                using var cdpCts = new CancellationTokenSource(TimeSpan.FromMilliseconds(1500));
+                Task<ComponentResolution?> componentTask = ReactComponentResolver.TryResolveAsync(
+                    elementInfo.ProcessId, elementInfo.BoundingRectangle, processType,
+                    _settings.CdpDebugPorts, cdpCts.Token);
+
                 // ----------------------------------------------------------
                 // Step 6: Capture screenshot
                 // ----------------------------------------------------------
@@ -351,6 +366,15 @@ namespace UIInspector.Tray
                 }
 
                 captured.Query = dialog.QueryText;
+
+                // By now the query dialog has already absorbed most (often all) of
+                // the CDP round trip; this await just picks up whatever finished.
+                ComponentResolution? component = await componentTask;
+                if (component != null)
+                {
+                    captured.ComponentChain  = component.ComponentChain;
+                    captured.ComponentSource = component.SourceFile;
+                }
 
                 // ----------------------------------------------------------
                 // Step 9: Add to session (fires SessionChanged → rebuilds menu)
@@ -459,6 +483,17 @@ namespace UIInspector.Tray
                     ? ProcessDetector.Detect(elementInfo.ProcessId)
                     : ProcessType.Unknown;
 
+                // Best-effort CDP component resolution (see element-pick flow for
+                // the full rationale) — kicked off now, consumed just before the
+                // element is added to the session, once the query dialog has given
+                // it time to finish in the background.
+                using var cdpCts = new CancellationTokenSource(TimeSpan.FromMilliseconds(1500));
+                Task<ComponentResolution?> componentTask = elementInfo != null
+                    ? ReactComponentResolver.TryResolveAsync(
+                        elementInfo.ProcessId, spotResult.DrawnBounds, processType,
+                        _settings.CdpDebugPorts, cdpCts.Token)
+                    : Task.FromResult<ComponentResolution?>(null);
+
                 // ----------------------------------------------------------
                 // Step 6: Capture screenshot of the drawn region
                 // ----------------------------------------------------------
@@ -532,6 +567,13 @@ namespace UIInspector.Tray
                 }
 
                 captured.Query = dialog.QueryText;
+
+                ComponentResolution? component = await componentTask;
+                if (component != null)
+                {
+                    captured.ComponentChain  = component.ComponentChain;
+                    captured.ComponentSource = component.SourceFile;
+                }
 
                 // ----------------------------------------------------------
                 // Step 9: Add to session

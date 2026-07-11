@@ -100,7 +100,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 676,
+      "line": 718,
       "symbol": "OnHotkeyPressed",
       "type": "function"
     }
@@ -150,13 +150,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 647,
+      "line": 689,
       "symbol": "OnClearAllClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 652,
+      "line": 694,
       "symbol": "OnCopyAllClicked",
       "type": "function"
     }
@@ -166,6 +166,12 @@
       "file": "Hotkeys/GlobalHotkeyManager.cs",
       "line": 156,
       "symbol": "Dispose",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 89,
+      "symbol": "DisposeAsync",
       "type": "function"
     },
     {
@@ -182,7 +188,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 771,
+      "line": 813,
       "symbol": "DisposeCurrentMenu",
       "type": "function"
     }
@@ -198,6 +204,18 @@
       "file": "Inspection/AutomationInspector.cs",
       "line": 244,
       "symbol": "TryGetNameFromChildren",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/CdpDiscovery.cs",
+      "line": 55,
+      "symbol": "TryListTargetsAsync",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 90,
+      "symbol": "TryResolveAsync",
       "type": "function"
     },
     {
@@ -328,25 +346,25 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 117,
+      "line": 120,
       "symbol": "UpdateElementCount",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 228,
+      "line": 231,
       "symbol": "OnPickElementClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 710,
+      "line": 752,
       "symbol": "FindElement",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 721,
+      "line": 763,
       "symbol": "BuildElementDescription",
       "type": "function"
     },
@@ -400,6 +418,12 @@
       "file": "Inspection/AutomationInspector.cs",
       "line": 287,
       "symbol": "GetProcessName",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 266,
+      "symbol": "GetTopLevelWindowTitle",
       "type": "function"
     },
     {
@@ -492,7 +516,7 @@
     },
     {
       "file": "Session/ClipboardExporter.cs",
-      "line": 139,
+      "line": 144,
       "symbol": "TruncateName",
       "type": "function"
     },
@@ -546,7 +570,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 647,
+      "line": 689,
       "symbol": "OnClearAllClicked",
       "type": "function"
     }
@@ -608,7 +632,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 738,
+      "line": 780,
       "symbol": "RunScreenshotCleanup",
       "type": "function"
     }
@@ -652,13 +676,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 153,
+      "line": 156,
       "symbol": "BuildMenu",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 721,
+      "line": 763,
       "symbol": "BuildElementDescription",
       "type": "function"
     },
@@ -892,13 +916,13 @@
     },
     {
       "file": "Session/ClipboardExporter.cs",
-      "line": 139,
+      "line": 144,
       "symbol": "TruncateName",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 735,
+      "line": 777,
       "symbol": "Truncate",
       "type": "function"
     },
@@ -1037,6 +1061,12 @@
   ],
   "pick": [
     {
+      "file": "Inspection/Cdp/CdpDiscovery.cs",
+      "line": 83,
+      "symbol": "PickBestTarget",
+      "type": "function"
+    },
+    {
       "file": "Picker/ElementPicker.cs",
       "line": 105,
       "symbol": "PickAsync",
@@ -1050,18 +1080,66 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 228,
+      "line": 231,
       "symbol": "OnPickElementClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 397,
+      "line": 421,
       "symbol": "OnPickSpotClicked",
       "type": "function"
     }
   ],
   "async": [
+    {
+      "file": "Inspection/Cdp/CdpDiscovery.cs",
+      "line": 38,
+      "symbol": "FindBestTargetAsync",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/CdpDiscovery.cs",
+      "line": 55,
+      "symbol": "TryListTargetsAsync",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 28,
+      "symbol": "ConnectAsync",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 36,
+      "symbol": "SendAsync",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 70,
+      "symbol": "ReceiveFullMessageAsync",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 89,
+      "symbol": "DisposeAsync",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 90,
+      "symbol": "TryResolveAsync",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 122,
+      "symbol": "ComputeViewportPointAsync",
+      "type": "function"
+    },
     {
       "file": "Picker/ElementPicker.cs",
       "line": 105,
@@ -1168,7 +1246,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 785,
+      "line": 827,
       "symbol": "OnTrayIconMouseClick",
       "type": "function"
     }
@@ -1260,7 +1338,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 699,
+      "line": 741,
       "symbol": "OnSessionChanged",
       "type": "function"
     }
@@ -1300,7 +1378,7 @@
     },
     {
       "file": "Session/ClipboardExporter.cs",
-      "line": 124,
+      "line": 129,
       "symbol": "SetClipboardWithRetry",
       "type": "function"
     },
@@ -1332,7 +1410,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 584,
+      "line": 626,
       "symbol": "OnEditQueryClicked",
       "type": "function"
     },
@@ -1478,7 +1556,7 @@
     },
     {
       "file": "Settings/AppSettings.cs",
-      "line": 9,
+      "line": 10,
       "symbol": "AppSettings",
       "type": "class"
     },
@@ -1528,7 +1606,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 785,
+      "line": 827,
       "symbol": "OnTrayIconMouseClick",
       "type": "function"
     }
@@ -1548,7 +1626,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 117,
+      "line": 120,
       "symbol": "UpdateElementCount",
       "type": "function"
     }
@@ -1579,28 +1657,6 @@
       "type": "function"
     }
   ],
-  "captured": [
-    {
-      "file": "Session/CapturedElement.cs",
-      "line": 14,
-      "symbol": "CapturedElement",
-      "type": "class"
-    }
-  ],
-  "single": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 54,
-      "symbol": "ExportSingleToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 576,
-      "symbol": "OnCopySingleClicked",
-      "type": "function"
-    }
-  ],
   "inspection": [
     {
       "file": "Session/InspectionSession.cs",
@@ -1626,7 +1682,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 638,
+      "line": 680,
       "symbol": "OnRemoveClicked",
       "type": "function"
     }
@@ -1648,7 +1704,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 738,
+      "line": 780,
       "symbol": "RunScreenshotCleanup",
       "type": "function"
     }
@@ -1656,7 +1712,7 @@
   "settings": [
     {
       "file": "Settings/AppSettings.cs",
-      "line": 9,
+      "line": 10,
       "symbol": "AppSettings",
       "type": "class"
     },
@@ -1674,13 +1730,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 175,
+      "line": 178,
       "symbol": "OnSettingsClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 201,
+      "line": 204,
       "symbol": "CopySettings",
       "type": "function"
     }
@@ -1752,55 +1808,55 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 175,
+      "line": 178,
       "symbol": "OnSettingsClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 228,
+      "line": 231,
       "symbol": "OnPickElementClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 397,
+      "line": 421,
       "symbol": "OnPickSpotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 576,
+      "line": 618,
       "symbol": "OnCopySingleClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 584,
+      "line": 626,
       "symbol": "OnEditQueryClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 610,
+      "line": 652,
       "symbol": "OnViewShotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 638,
+      "line": 680,
       "symbol": "OnRemoveClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 647,
+      "line": 689,
       "symbol": "OnClearAllClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 652,
+      "line": 694,
       "symbol": "OnCopyAllClicked",
       "type": "function"
     },
@@ -1820,19 +1876,19 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 201,
+      "line": 204,
       "symbol": "CopySettings",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 576,
+      "line": 618,
       "symbol": "OnCopySingleClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 652,
+      "line": 694,
       "symbol": "OnCopyAllClicked",
       "type": "function"
     }
@@ -1858,7 +1914,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 699,
+      "line": 741,
       "symbol": "OnSessionChanged",
       "type": "function"
     }
@@ -1976,13 +2032,13 @@
   "menu": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 153,
+      "line": 156,
       "symbol": "BuildMenu",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 771,
+      "line": 813,
       "symbol": "DisposeCurrentMenu",
       "type": "function"
     },
@@ -2145,6 +2201,12 @@
   ],
   "window": [
     {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 266,
+      "symbol": "GetTopLevelWindowTitle",
+      "type": "function"
+    },
+    {
       "file": "Picker/OverlayWindow.xaml.cs",
       "line": 24,
       "symbol": "OverlayWindow",
@@ -2253,64 +2315,6 @@
       "type": "function"
     }
   ],
-  "export": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 24,
-      "symbol": "ExportToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 54,
-      "symbol": "ExportSingleToClipboard",
-      "type": "function"
-    }
-  ],
-  "clipboard": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 24,
-      "symbol": "ExportToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 54,
-      "symbol": "ExportSingleToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 124,
-      "symbol": "SetClipboardWithRetry",
-      "type": "function"
-    }
-  ],
-  "append": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 72,
-      "symbol": "AppendElement",
-      "type": "function"
-    }
-  ],
-  "with": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 124,
-      "symbol": "SetClipboardWithRetry",
-      "type": "function"
-    }
-  ],
-  "retry": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 124,
-      "symbol": "SetClipboardWithRetry",
-      "type": "function"
-    }
-  ],
   "inspect": [
     {
       "file": "Inspection/AutomationInspector.cs",
@@ -2330,6 +2334,12 @@
       "file": "Inspection/AutomationInspector.cs",
       "line": 62,
       "symbol": "WpfPoint",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 122,
+      "symbol": "ComputeViewportPointAsync",
       "type": "function"
     }
   ],
@@ -2400,7 +2410,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 397,
+      "line": 421,
       "symbol": "OnPickSpotClicked",
       "type": "function"
     }
@@ -2462,136 +2472,6 @@
       "file": "Picker/SpotPicker.cs",
       "line": 465,
       "symbol": "RestoreSystemCursors",
-      "type": "function"
-    }
-  ],
-  "tray": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 28,
-      "symbol": "TrayApplication",
-      "type": "class"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 65,
-      "symbol": "TrayApplication",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 785,
-      "symbol": "OnTrayIconMouseClick",
-      "type": "function"
-    }
-  ],
-  "application": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 28,
-      "symbol": "TrayApplication",
-      "type": "class"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 65,
-      "symbol": "TrayApplication",
-      "type": "function"
-    }
-  ],
-  "count": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 117,
-      "symbol": "UpdateElementCount",
-      "type": "function"
-    }
-  ],
-  "edit": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 584,
-      "symbol": "OnEditQueryClicked",
-      "type": "function"
-    }
-  ],
-  "view": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 610,
-      "symbol": "OnViewShotClicked",
-      "type": "function"
-    }
-  ],
-  "shot": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 610,
-      "symbol": "OnViewShotClicked",
-      "type": "function"
-    }
-  ],
-  "pressed": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 676,
-      "symbol": "OnHotkeyPressed",
-      "type": "function"
-    }
-  ],
-  "find": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 710,
-      "symbol": "FindElement",
-      "type": "function"
-    }
-  ],
-  "description": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 721,
-      "symbol": "BuildElementDescription",
-      "type": "function"
-    }
-  ],
-  "run": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 738,
-      "symbol": "RunScreenshotCleanup",
-      "type": "function"
-    }
-  ],
-  "refresh": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 756,
-      "symbol": "RefreshTooltip",
-      "type": "function"
-    }
-  ],
-  "tooltip": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 756,
-      "symbol": "RefreshTooltip",
-      "type": "function"
-    }
-  ],
-  "current": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 771,
-      "symbol": "DisposeCurrentMenu",
-      "type": "function"
-    }
-  ],
-  "click": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 785,
-      "symbol": "OnTrayIconMouseClick",
       "type": "function"
     }
   ],
@@ -2686,6 +2566,12 @@
     }
   ],
   "full": [
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 70,
+      "symbol": "ReceiveFullMessageAsync",
+      "type": "function"
+    },
     {
       "file": "Inspection/ScreenshotCapture.cs",
       "line": 180,
@@ -2833,6 +2719,12 @@
   ],
   "top": [
     {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 266,
+      "symbol": "GetTopLevelWindowTitle",
+      "type": "function"
+    },
+    {
       "file": "Inspection/ScreenshotCapture.cs",
       "line": 424,
       "symbol": "SystemInformation_VirtualScreenTop",
@@ -2852,6 +2744,398 @@
       "file": "Inspection/ScreenshotCapture.cs",
       "line": 426,
       "symbol": "SystemInformation_VirtualScreenHeight",
+      "type": "function"
+    }
+  ],
+  "captured": [
+    {
+      "file": "Session/CapturedElement.cs",
+      "line": 14,
+      "symbol": "CapturedElement",
+      "type": "class"
+    }
+  ],
+  "export": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 24,
+      "symbol": "ExportToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 54,
+      "symbol": "ExportSingleToClipboard",
+      "type": "function"
+    }
+  ],
+  "clipboard": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 24,
+      "symbol": "ExportToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 54,
+      "symbol": "ExportSingleToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 129,
+      "symbol": "SetClipboardWithRetry",
+      "type": "function"
+    }
+  ],
+  "single": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 54,
+      "symbol": "ExportSingleToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 618,
+      "symbol": "OnCopySingleClicked",
+      "type": "function"
+    }
+  ],
+  "append": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 72,
+      "symbol": "AppendElement",
+      "type": "function"
+    }
+  ],
+  "with": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 129,
+      "symbol": "SetClipboardWithRetry",
+      "type": "function"
+    }
+  ],
+  "retry": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 129,
+      "symbol": "SetClipboardWithRetry",
+      "type": "function"
+    }
+  ],
+  "tray": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 31,
+      "symbol": "TrayApplication",
+      "type": "class"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 68,
+      "symbol": "TrayApplication",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 827,
+      "symbol": "OnTrayIconMouseClick",
+      "type": "function"
+    }
+  ],
+  "application": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 31,
+      "symbol": "TrayApplication",
+      "type": "class"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 68,
+      "symbol": "TrayApplication",
+      "type": "function"
+    }
+  ],
+  "count": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 120,
+      "symbol": "UpdateElementCount",
+      "type": "function"
+    }
+  ],
+  "edit": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 626,
+      "symbol": "OnEditQueryClicked",
+      "type": "function"
+    }
+  ],
+  "view": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 652,
+      "symbol": "OnViewShotClicked",
+      "type": "function"
+    }
+  ],
+  "shot": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 652,
+      "symbol": "OnViewShotClicked",
+      "type": "function"
+    }
+  ],
+  "pressed": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 718,
+      "symbol": "OnHotkeyPressed",
+      "type": "function"
+    }
+  ],
+  "find": [
+    {
+      "file": "Inspection/Cdp/CdpDiscovery.cs",
+      "line": 38,
+      "symbol": "FindBestTargetAsync",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 752,
+      "symbol": "FindElement",
+      "type": "function"
+    }
+  ],
+  "description": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 763,
+      "symbol": "BuildElementDescription",
+      "type": "function"
+    }
+  ],
+  "run": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 780,
+      "symbol": "RunScreenshotCleanup",
+      "type": "function"
+    }
+  ],
+  "refresh": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 798,
+      "symbol": "RefreshTooltip",
+      "type": "function"
+    }
+  ],
+  "tooltip": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 798,
+      "symbol": "RefreshTooltip",
+      "type": "function"
+    }
+  ],
+  "current": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 813,
+      "symbol": "DisposeCurrentMenu",
+      "type": "function"
+    }
+  ],
+  "click": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 827,
+      "symbol": "OnTrayIconMouseClick",
+      "type": "function"
+    }
+  ],
+  "best": [
+    {
+      "file": "Inspection/Cdp/CdpDiscovery.cs",
+      "line": 38,
+      "symbol": "FindBestTargetAsync",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/CdpDiscovery.cs",
+      "line": 83,
+      "symbol": "PickBestTarget",
+      "type": "function"
+    }
+  ],
+  "target": [
+    {
+      "file": "Inspection/Cdp/CdpDiscovery.cs",
+      "line": 38,
+      "symbol": "FindBestTargetAsync",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/CdpDiscovery.cs",
+      "line": 83,
+      "symbol": "PickBestTarget",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/Cdp/CdpModels.cs",
+      "line": 9,
+      "symbol": "CdpTarget",
+      "type": "class"
+    }
+  ],
+  "list": [
+    {
+      "file": "Inspection/Cdp/CdpDiscovery.cs",
+      "line": 55,
+      "symbol": "TryListTargetsAsync",
+      "type": "function"
+    }
+  ],
+  "targets": [
+    {
+      "file": "Inspection/Cdp/CdpDiscovery.cs",
+      "line": 55,
+      "symbol": "TryListTargetsAsync",
+      "type": "function"
+    }
+  ],
+  "cdp": [
+    {
+      "file": "Inspection/Cdp/CdpModels.cs",
+      "line": 9,
+      "symbol": "CdpTarget",
+      "type": "class"
+    },
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 23,
+      "symbol": "CdpWebSocketClient",
+      "type": "class"
+    }
+  ],
+  "web": [
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 23,
+      "symbol": "CdpWebSocketClient",
+      "type": "class"
+    }
+  ],
+  "socket": [
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 23,
+      "symbol": "CdpWebSocketClient",
+      "type": "class"
+    }
+  ],
+  "client": [
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 23,
+      "symbol": "CdpWebSocketClient",
+      "type": "class"
+    }
+  ],
+  "connect": [
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 28,
+      "symbol": "ConnectAsync",
+      "type": "function"
+    }
+  ],
+  "send": [
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 36,
+      "symbol": "SendAsync",
+      "type": "function"
+    }
+  ],
+  "receive": [
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 70,
+      "symbol": "ReceiveFullMessageAsync",
+      "type": "function"
+    }
+  ],
+  "message": [
+    {
+      "file": "Inspection/Cdp/CdpWebSocketClient.cs",
+      "line": 70,
+      "symbol": "ReceiveFullMessageAsync",
+      "type": "function"
+    }
+  ],
+  "resolve": [
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 90,
+      "symbol": "TryResolveAsync",
+      "type": "function"
+    }
+  ],
+  "compute": [
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 122,
+      "symbol": "ComputeViewportPointAsync",
+      "type": "function"
+    }
+  ],
+  "viewport": [
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 122,
+      "symbol": "ComputeViewportPointAsync",
+      "type": "function"
+    }
+  ],
+  "chromium": [
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 181,
+      "symbol": "IsChromiumFamily",
+      "type": "function"
+    }
+  ],
+  "family": [
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 181,
+      "symbol": "IsChromiumFamily",
+      "type": "function"
+    }
+  ],
+  "level": [
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 266,
+      "symbol": "GetTopLevelWindowTitle",
+      "type": "function"
+    }
+  ],
+  "title": [
+    {
+      "file": "Inspection/Cdp/ReactComponentResolver.cs",
+      "line": 266,
+      "symbol": "GetTopLevelWindowTitle",
       "type": "function"
     }
   ]
