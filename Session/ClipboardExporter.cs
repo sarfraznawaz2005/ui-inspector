@@ -114,10 +114,13 @@ namespace UIInspector.Session
             sb.AppendLine();
 
             string queryLabel = numberQuery ? $"User Query {elem.Index}" : "User Query";
+            sb.AppendLine($"## {queryLabel}:");
+            sb.AppendLine();
+
             if (!string.IsNullOrEmpty(elem.Query))
-                sb.AppendLine($"{queryLabel}: See screenshot `{elem.ScreenshotPath}` - {elem.Query}");
+                sb.AppendLine($"Look at the screenshot saved at `{elem.ScreenshotPath}` - {elem.Query}");
             else
-                sb.AppendLine($"{queryLabel}: See screenshot `{elem.ScreenshotPath}`");
+                sb.AppendLine($"Look at the screenshot saved at `{elem.ScreenshotPath}`");
 
             sb.AppendLine();
         }

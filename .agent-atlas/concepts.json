@@ -516,7 +516,7 @@
     },
     {
       "file": "Session/ClipboardExporter.cs",
-      "line": 144,
+      "line": 147,
       "symbol": "TruncateName",
       "type": "function"
     },
@@ -916,7 +916,7 @@
     },
     {
       "file": "Session/ClipboardExporter.cs",
-      "line": 144,
+      "line": 147,
       "symbol": "TruncateName",
       "type": "function"
     },
@@ -1378,7 +1378,7 @@
     },
     {
       "file": "Session/ClipboardExporter.cs",
-      "line": 129,
+      "line": 132,
       "symbol": "SetClipboardWithRetry",
       "type": "function"
     },
@@ -2755,40 +2755,6 @@
       "type": "class"
     }
   ],
-  "export": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 24,
-      "symbol": "ExportToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 54,
-      "symbol": "ExportSingleToClipboard",
-      "type": "function"
-    }
-  ],
-  "clipboard": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 24,
-      "symbol": "ExportToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 54,
-      "symbol": "ExportSingleToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 129,
-      "symbol": "SetClipboardWithRetry",
-      "type": "function"
-    }
-  ],
   "single": [
     {
       "file": "Session/ClipboardExporter.cs",
@@ -2800,30 +2766,6 @@
       "file": "Tray/TrayApplication.cs",
       "line": 618,
       "symbol": "OnCopySingleClicked",
-      "type": "function"
-    }
-  ],
-  "append": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 72,
-      "symbol": "AppendElement",
-      "type": "function"
-    }
-  ],
-  "with": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 129,
-      "symbol": "SetClipboardWithRetry",
-      "type": "function"
-    }
-  ],
-  "retry": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 129,
-      "symbol": "SetClipboardWithRetry",
       "type": "function"
     }
   ],
@@ -3136,6 +3078,64 @@
       "file": "Inspection/Cdp/ReactComponentResolver.cs",
       "line": 266,
       "symbol": "GetTopLevelWindowTitle",
+      "type": "function"
+    }
+  ],
+  "export": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 24,
+      "symbol": "ExportToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 54,
+      "symbol": "ExportSingleToClipboard",
+      "type": "function"
+    }
+  ],
+  "clipboard": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 24,
+      "symbol": "ExportToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 54,
+      "symbol": "ExportSingleToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 132,
+      "symbol": "SetClipboardWithRetry",
+      "type": "function"
+    }
+  ],
+  "append": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 72,
+      "symbol": "AppendElement",
+      "type": "function"
+    }
+  ],
+  "with": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 132,
+      "symbol": "SetClipboardWithRetry",
+      "type": "function"
+    }
+  ],
+  "retry": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 132,
+      "symbol": "SetClipboardWithRetry",
       "type": "function"
     }
   ]
