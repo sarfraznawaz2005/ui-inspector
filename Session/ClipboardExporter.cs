@@ -110,8 +110,6 @@ namespace UIInspector.Session
             }
 
             sb.AppendLine();
-            sb.AppendLine("---");
-            sb.AppendLine();
 
             string queryLabel = numberQuery ? $"User Query {elem.Index}" : "User Query";
             sb.AppendLine($"## {queryLabel}:");
@@ -122,6 +120,8 @@ namespace UIInspector.Session
             else
                 sb.AppendLine($"Look at the screenshot saved at `{elem.ScreenshotPath}`");
 
+            sb.AppendLine();
+            sb.AppendLine("---");
             sb.AppendLine();
         }
 
