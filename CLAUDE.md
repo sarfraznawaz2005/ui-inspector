@@ -47,7 +47,8 @@ The app runs as a WinForms `ApplicationContext` — its lifetime is tied to the 
 | `Tray/` | App context (`TrayApplication`), context menu, icon generation |
 | `Picker/` | Picking session: WPF overlay, highlight drawing, low-level hooks, query dialog |
 | `Inspection/` | UI Automation inspection, selector building, screenshot capture, process classification |
-| `Session/` | Captured element storage, clipboard markdown export |
+| `Session/` | Captured element storage, persisted favorites, clipboard markdown export |
+| `Search/` | Launcher-style search window over captured elements + favorites |
 | `Hotkeys/` | Global hotkey registration via hidden `NativeWindow` |
 | `Settings/` | JSON settings model, load/save with atomic writes |
 | `Interop/` | P/Invoke declarations for Win32 APIs |
@@ -75,8 +76,33 @@ The app runs as a WinForms `ApplicationContext` — its lifetime is tied to the 
 ### Settings & Data Paths
 
 - Settings: `%APPDATA%\UIInspector\settings.json` (atomic write: temp file + rename)
+- Favorites: `%APPDATA%\UIInspector\favorites.json` (same atomic write; rewritten on every mutation)
 - Screenshots: configurable, default `%TEMP%\ui-inspector` (auto-cleaned after 24h)
+- Favorite screenshots: `<screenshot folder>\favorites\` — a subfolder because `CleanupOldScreenshots` is non-recursive, so favorites are never aged out
 - Error log: `%APPDATA%\UIInspector\error.log` (truncated at 1 MB)
+
+### Favorites
+
+`FavoritesStore` (in `Session/`) is a second, persisted element list that is **disjoint** from `InspectionSession` — favoriting an element moves it out of the session and into the store. That disjointness is the whole design: "Clear All must not delete favorites" needs no special-casing because a favorite simply is not in the session any more. The same holds for the `AutoClearBeforeCopy` path.
+
+Consequences worth knowing before touching this code:
+
+- Favorites carry **their own index counter**, persisted in the file. Reusing session indices would let a restored favorite collide with a freshly picked element, so the menu callbacks for favorites are deliberately separate from the captured-element ones (see `TrayMenuCallbacks`).
+- `FavoritesStore.Add` **overwrites** `CapturedElement.Index`, so remove the element from the session *before* adding it (`TrayApplication.OnFavoriteClicked`).
+- The screenshot is **copied** into the favorites subfolder first. If the copy fails, `ScreenshotCapture.CopyToFavorites` returns the original path and the session must not delete that file.
+- `System.Windows.Rect` needs `RectJsonConverter` — the default reflection serializer emits a dozen derived properties, and `Rect.Empty` holds infinities that have no JSON number form.
+- Top-level "Copy All" / "Clear All" cover captured elements only; the Favorites submenu carries its own pair. Neither clear prompts for confirmation — the tray menu is a fast tool.
+
+### Search
+
+The tray menu's "Search..." opens `SearchWindow` — a borderless, dark, launcher-style window over the session **and** the favorites together. It is hand-painted rather than composed from stock controls; a few things follow from that and will bite anyone editing it:
+
+- **`ElementSearch` holds all the ranking and is UI-free**, so it can be reasoned about (and exercised) without a window. Matching is literal substring, not fuzzy — users are recalling text they typed themselves. Terms are AND-ed; the user's own `Query` heavily outweighs automation metadata.
+- **`ResultsListView` is a custom `Control`, not an owner-drawn `ListBox`.** A ListBox drags in a system scrollbar that stays light-on-light against the dark window and cannot be restyled. Thumbnails are decoded once and cached (including negative results) because rows repaint on every keystroke.
+- **The window is placed before its handle is created**, so it is *created* on the target monitor and `DeviceDpi` — which every metric derives from — is correct. Reordering this silently lays the window out at the wrong scale on mixed-DPI setups.
+- **Placeholder text uses the native `EM_SETCUEBANNER`**, not `TextBox.PlaceholderText`. WinForms hides its placeholder on focus, and this box is focused the entire time the window is open.
+- **Mouse wheel is routed via an `IMessageFilter`.** Windows sends `WM_MOUSEWHEEL` to the focused control (always the search box), so without the filter the list would not scroll at all.
+- The window only *decides* — it exposes `ChosenElement` / `ChosenAction` and `TrayApplication` performs the copy or the shell open, keeping every clipboard and `Process.Start` call in one place.
 
 ## Key Design Decisions
 

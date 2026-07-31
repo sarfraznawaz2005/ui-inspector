@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
@@ -21,18 +22,27 @@ namespace UIInspector.Session
         /// Builds a markdown report from all elements in the session and copies
         /// it to the clipboard.
         /// </summary>
-        public static int ExportToClipboard(InspectionSession session)
+        public static int ExportToClipboard(InspectionSession session) =>
+            ExportElementsToClipboard(session.Elements);
+
+        /// <summary>
+        /// Builds a markdown report from an arbitrary list of elements and copies it
+        /// to the clipboard. Used for the session ("Copy All") and, with the same
+        /// output format, for the favorites list ("Copy All Favorites").
+        /// </summary>
+        /// <returns>The number of elements written; 0 when the list was empty.</returns>
+        public static int ExportElementsToClipboard(IReadOnlyList<CapturedElement> elements)
         {
-            if (session.Count == 0) return 0;
+            if (elements.Count == 0) return 0;
 
             var sb = new StringBuilder();
 
-            string elemWord = session.Count == 1 ? "element" : "elements";
-            sb.AppendLine($"# UI Details ({session.Count} {elemWord})");
+            string elemWord = elements.Count == 1 ? "element" : "elements";
+            sb.AppendLine($"# UI Details ({elements.Count} {elemWord})");
 
             string processNames = string.Join(
                 ", ",
-                session.Elements.Select(e => e.ProcessName).Distinct());
+                elements.Select(e => e.ProcessName).Distinct());
 
             sb.AppendLine(
                 $"**App**: {processNames} | **Captured**: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
@@ -40,12 +50,12 @@ namespace UIInspector.Session
 
             // Number the "User Query" labels only when there is more than one
             // element, so each query lines up with its "## Element N" header.
-            bool numberQueries = session.Count > 1;
-            foreach (var elem in session.Elements)
+            bool numberQueries = elements.Count > 1;
+            foreach (var elem in elements)
                 AppendElement(sb, elem, numberQueries);
 
             SetClipboardWithRetry(sb.ToString());
-            return session.Count;
+            return elements.Count;
         }
 
         /// <summary>

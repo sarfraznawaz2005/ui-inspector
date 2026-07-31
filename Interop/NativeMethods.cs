@@ -322,6 +322,25 @@ namespace UIInspector.Interop
         public static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
 
         // =====================================================================
+        // Edit-control cue banner (placeholder text)
+        // =====================================================================
+
+        /// <summary>
+        /// Sets the placeholder ("cue banner") text drawn in an empty edit control.
+        /// Passing <c>wParam = 1</c> keeps it visible while the control has focus,
+        /// which WinForms' own <c>TextBox.PlaceholderText</c> does not do — it hides
+        /// the placeholder as soon as the box is focused. That makes the managed
+        /// property useless for a search field that is focused the entire time it
+        /// is on screen, so the native message is used instead.
+        /// </summary>
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern IntPtr SendMessage(
+            IntPtr hWnd, uint msg, IntPtr wParam, string lParam);
+
+        /// <summary>EM_SETCUEBANNER — see <see cref="SendMessage"/>.</summary>
+        public const uint EM_SETCUEBANNER = 0x1501;
+
+        // =====================================================================
         // RECT struct (companion to GetWindowRect)
         // =====================================================================
     }

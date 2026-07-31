@@ -10,6 +10,7 @@ using UIInspector.Hotkeys;
 using UIInspector.Inspection;
 using UIInspector.Inspection.Cdp;
 using UIInspector.Picker;
+using UIInspector.Search;
 using UIInspector.Session;
 using UIInspector.Settings;
 
@@ -37,8 +38,10 @@ namespace UIInspector.Tray
         private readonly NotifyIcon       _notifyIcon;
         private readonly AppSettings      _settings;
 
-        // Session and pickers — owned by TrayApplication for the process lifetime.
+        // Session, favorites, and pickers — owned by TrayApplication for the
+        // process lifetime.
         private readonly InspectionSession _session;
+        private readonly FavoritesStore    _favorites;
         private readonly ElementPicker     _picker;
         private readonly SpotPicker        _spotPicker;
 
@@ -78,6 +81,11 @@ namespace UIInspector.Tray
             // Create session and subscribe to changes so the menu stays current.
             _session = new InspectionSession();
             _session.SessionChanged += OnSessionChanged;
+
+            // Favorites are restored from disk — unlike the session, they are
+            // expected to still be there after a restart.
+            _favorites = FavoritesStore.Load();
+            _favorites.FavoritesChanged += OnSessionChanged;
 
             // Create pickers (reusable across multiple pick sessions).
             _picker     = new ElementPicker();
@@ -155,16 +163,30 @@ namespace UIInspector.Tray
         /// </summary>
         private ContextMenuStrip BuildMenu() =>
             TrayMenuBuilder.Build(
-                session:        _session,
-                onPickElement:  OnPickElementClicked,
-                onPickSpot:     OnPickSpotClicked,
-                onCopyAll:      OnCopyAllClicked,
-                onClearAll:     OnClearAllClicked,
-                onSettings:     OnSettingsClicked,
-                onCopySingle:   OnCopySingleClicked,
-                onEditQuery:    OnEditQueryClicked,
-                onViewShot:     OnViewShotClicked,
-                onRemove:       OnRemoveClicked);
+                session:   _session,
+                favorites: _favorites,
+                callbacks: new TrayMenuCallbacks
+                {
+                    PickElement = OnPickElementClicked,
+                    PickSpot    = OnPickSpotClicked,
+                    Search      = OnSearchClicked,
+                    CopyAll     = OnCopyAllClicked,
+                    ClearAll    = OnClearAllClicked,
+                    Settings    = OnSettingsClicked,
+
+                    CopyElement    = OnCopySingleClicked,
+                    EditQuery      = OnEditQueryClicked,
+                    ViewScreenshot = OnViewShotClicked,
+                    Favorite       = OnFavoriteClicked,
+                    Remove         = OnRemoveClicked,
+
+                    CopyAllFavorites       = OnCopyAllFavoritesClicked,
+                    ClearAllFavorites      = OnClearAllFavoritesClicked,
+                    CopyFavorite           = OnCopyFavoriteClicked,
+                    EditFavoriteQuery      = OnEditFavoriteQueryClicked,
+                    ViewFavoriteScreenshot = OnViewFavoriteShotClicked,
+                    RemoveFavorite         = OnRemoveFavoriteClicked,
+                });
 
         // =====================================================================
         // Private — settings dialog
@@ -628,18 +650,9 @@ namespace UIInspector.Tray
             CapturedElement? element = FindElement(index);
             if (element == null) return;
 
-            using var dialog = new QueryDialog(
-                element.ControlType,
-                element.Name,
-                element.AutomationId,
-                existingQuery: element.Query,
-                isEdit: true);
-
-            DialogResult result = dialog.ShowDialog();
-
-            if (result == DialogResult.OK)
+            if (PromptForQuery(element, out string newQuery))
             {
-                _session.UpdateQuery(index, dialog.QueryText);
+                _session.UpdateQuery(index, newQuery);
 
                 if (_settings.AutoCopy)
                 {
@@ -649,37 +662,130 @@ namespace UIInspector.Tray
             }
         }
 
-        private void OnViewShotClicked(int index)
-        {
-            CapturedElement? element = FindElement(index);
-            if (element == null || string.IsNullOrWhiteSpace(element.ScreenshotPath))
-                return;
-
-            // Only open files with a .png extension to prevent shell-execute abuse.
-            if (!element.ScreenshotPath.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
-                return;
-
-            try
-            {
-                Process.Start(new ProcessStartInfo(element.ScreenshotPath)
-                {
-                    UseShellExecute = true
-                });
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"[TrayApplication] Could not open screenshot: {ex.Message}");
-                MessageBox.Show(
-                    $"Could not open screenshot:\n{element.ScreenshotPath}\n\n{ex.Message}",
-                    "UI Inspector",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-            }
-        }
+        private void OnViewShotClicked(int index) => OpenScreenshot(FindElement(index));
 
         private void OnRemoveClicked(int index)
         {
             _session.Remove(index);
+        }
+
+        /// <summary>
+        /// Promotes a captured element into the persisted favorites list, so that it
+        /// survives "Clear All", the auto-clear-before-copy setting, and a restart.
+        /// </summary>
+        private void OnFavoriteClicked(int index)
+        {
+            CapturedElement? element = FindElement(index);
+            if (element == null) return;
+
+            // Give the favorite its own copy of the screenshot first: the session's
+            // copy sits in the folder that startup cleanup prunes by age, which would
+            // eventually leave the favorite pointing at a deleted file.
+            string originalPath = element.ScreenshotPath;
+            string favoritePath = ScreenshotCapture.CopyToFavorites(
+                originalPath, _settings.ScreenshotFolder);
+
+            // When the copy failed, CopyToFavorites hands back the original path — the
+            // favorite then shares that file, so it must not be deleted underneath it.
+            bool ownsCopy = !string.Equals(favoritePath, originalPath, StringComparison.OrdinalIgnoreCase);
+
+            // Remove from the session before handing over: FavoritesStore.Add reassigns
+            // Index from the favorites counter, after which the session could no longer
+            // find this element by its old index.
+            _session.Remove(index, deleteScreenshot: ownsCopy);
+
+            element.ScreenshotPath = favoritePath;
+            _favorites.Add(element);
+
+            Debug.WriteLine(
+                $"[TrayApplication] Favorited [{element.Index}] " +
+                $"{element.ControlType} \"{element.Name}\"");
+        }
+
+        // =====================================================================
+        // Private — favorites submenu callbacks
+        // =====================================================================
+
+        private void OnCopyFavoriteClicked(int index)
+        {
+            CapturedElement? element = _favorites.Find(index);
+            if (element == null) return;
+
+            ClipboardExporter.ExportSingleToClipboard(element);
+        }
+
+        private void OnEditFavoriteQueryClicked(int index)
+        {
+            CapturedElement? element = _favorites.Find(index);
+            if (element == null) return;
+
+            if (PromptForQuery(element, out string newQuery))
+                _favorites.UpdateQuery(index, newQuery);
+
+            // No auto-copy here: editing a bookmark is not the same gesture as
+            // capturing something, so it should not overwrite the clipboard.
+        }
+
+        private void OnViewFavoriteShotClicked(int index) => OpenScreenshot(_favorites.Find(index));
+
+        private void OnRemoveFavoriteClicked(int index)
+        {
+            _favorites.Remove(index);
+        }
+
+        private void OnCopyAllFavoritesClicked(object? sender, EventArgs e)
+        {
+            if (_favorites.Count == 0)
+                return;
+
+            ClipboardExporter.ExportElementsToClipboard(_favorites.Favorites);
+        }
+
+        /// <summary>
+        /// Clears the favorites list. Deliberately unconfirmed, matching "Clear All" —
+        /// the menu is a fast tool and a prompt on every clear is friction the user
+        /// does not want.
+        /// </summary>
+        private void OnClearAllFavoritesClicked(object? sender, EventArgs e)
+        {
+            _favorites.Clear();
+        }
+
+        // =====================================================================
+        // Private — search
+        // =====================================================================
+
+        /// <summary>
+        /// Opens the launcher-style search window over the session and the favorites.
+        ///
+        /// The window itself only decides; the clipboard and shell work stay here
+        /// alongside every other copy/open path in the app.
+        /// </summary>
+        private void OnSearchClicked(object? sender, EventArgs e)
+        {
+            if (_session.Count == 0 && _favorites.Count == 0)
+                return;
+
+            using var window = new SearchWindow(_session, _favorites, _settings.HighlightColor);
+
+            if (window.ShowDialog() != DialogResult.OK || window.ChosenElement == null)
+                return;
+
+            switch (window.ChosenAction)
+            {
+                case SearchAction.Copy:
+                    ClipboardExporter.ExportSingleToClipboard(window.ChosenElement);
+                    _notifyIcon.ShowBalloonTip(
+                        1500,
+                        "UI Inspector",
+                        $"Copied {window.ChosenElement.ControlType} \"{window.ChosenElement.Name}\" to clipboard.",
+                        ToolTipIcon.Info);
+                    break;
+
+                case SearchAction.ViewScreenshot:
+                    OpenScreenshot(window.ChosenElement);
+                    break;
+            }
         }
 
         // =====================================================================
@@ -740,8 +846,12 @@ namespace UIInspector.Tray
 
         private void OnSessionChanged()
         {
-            // This is called from within session mutations; all we need to do
-            // is update the count and let UpdateElementCount rebuild the menu.
+            // Called from within session and favorites mutations alike; all we need
+            // to do is update the count and let UpdateElementCount rebuild the menu.
+            //
+            // The count deliberately tracks the session only. The tray badge answers
+            // "how much is waiting to be copied", and favorites — a standing library
+            // rather than a pending capture — would make it permanently non-zero.
             UpdateElementCount(_session.Count);
         }
 
@@ -754,6 +864,63 @@ namespace UIInspector.Tray
             foreach (CapturedElement e in _session.Elements)
                 if (e.Index == index) return e;
             return null;
+        }
+
+        /// <summary>
+        /// Shows the query dialog pre-filled with the element's current annotation.
+        /// Returns <c>true</c> (with the new text in <paramref name="newQuery"/>) when
+        /// the user confirmed; <c>false</c> when they cancelled.
+        /// Shared by the captured-element and favorite edit paths — the dialog is
+        /// identical, only where the result gets stored differs.
+        /// </summary>
+        private static bool PromptForQuery(CapturedElement element, out string newQuery)
+        {
+            using var dialog = new QueryDialog(
+                element.ControlType,
+                element.Name,
+                element.AutomationId,
+                existingQuery: element.Query,
+                isEdit: true);
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                newQuery = dialog.QueryText;
+                return true;
+            }
+
+            newQuery = element.Query;
+            return false;
+        }
+
+        /// <summary>
+        /// Opens an element's screenshot in the user's default image viewer.
+        /// Shared by the captured-element and favorite view paths.
+        /// </summary>
+        private static void OpenScreenshot(CapturedElement? element)
+        {
+            if (element == null || string.IsNullOrWhiteSpace(element.ScreenshotPath))
+                return;
+
+            // Only open files with a .png extension to prevent shell-execute abuse.
+            if (!element.ScreenshotPath.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
+                return;
+
+            try
+            {
+                Process.Start(new ProcessStartInfo(element.ScreenshotPath)
+                {
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[TrayApplication] Could not open screenshot: {ex.Message}");
+                MessageBox.Show(
+                    $"Could not open screenshot:\n{element.ScreenshotPath}\n\n{ex.Message}",
+                    "UI Inspector",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
         }
 
         /// <summary>
@@ -856,7 +1023,8 @@ namespace UIInspector.Tray
         {
             if (disposing)
             {
-                _session.SessionChanged -= OnSessionChanged;
+                _session.SessionChanged     -= OnSessionChanged;
+                _favorites.FavoritesChanged -= OnSessionChanged;
 
                 _hotkeyManager.HotkeyPressed -= OnHotkeyPressed;
                 _hotkeyManager.UnregisterAll();

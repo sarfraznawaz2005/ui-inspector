@@ -14,6 +14,7 @@
     "Interop": ".agent-atlas/domains/Interop.md",
     "Picker": ".agent-atlas/domains/Picker.md",
     "root": ".agent-atlas/domains/root.md",
+    "Search": ".agent-atlas/domains/Search.md",
     "Session": ".agent-atlas/domains/Session.md",
     "Settings": ".agent-atlas/domains/Settings.md",
     "Tray": ".agent-atlas/domains/Tray.md"
@@ -22,7 +23,7 @@
   "conventions": ".agent-atlas/conventions.json",
   "constraints": ".agent-atlas/constraints.md",
   "architecture_pattern": "Flat / Unstructured",
-  "last_generated": "2026-07-15T10:15:26.795Z",
+  "last_generated": "2026-07-31T19:36:47.055Z",
   "usage_hints": {
     "concepts_index": "Do NOT read concepts.json in full. Use grep/search to look up specific keywords from your task (e.g. grep \"login\" .agent-atlas/concepts.json). Each keyword maps to exact file:line locations.",
     "workflow": [

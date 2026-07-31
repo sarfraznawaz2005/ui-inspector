@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
+using UIInspector.Inspection;
 
 namespace UIInspector.Session
 {
@@ -62,13 +62,21 @@ namespace UIInspector.Session
         /// <paramref name="index"/>, deleting its screenshot file from disk.
         /// A no-op (but still fires the event) when no such element exists.
         /// </summary>
-        public void Remove(int index)
+        /// <param name="deleteScreenshot">
+        /// When <c>true</c> (the default), the element's screenshot file is deleted.
+        /// Pass <c>false</c> when the element is being handed off rather than discarded
+        /// — promoting it to a favorite, for instance, where the image is still needed.
+        /// </param>
+        public void Remove(int index, bool deleteScreenshot = true)
         {
             int listIndex = _elements.FindIndex(e => e.Index == index);
             if (listIndex >= 0)
             {
                 CapturedElement element = _elements[listIndex];
-                DeleteScreenshot(element.ScreenshotPath);
+
+                if (deleteScreenshot)
+                    ScreenshotCapture.TryDelete(element.ScreenshotPath);
+
                 _elements.RemoveAt(listIndex);
             }
             else
@@ -101,6 +109,8 @@ namespace UIInspector.Session
 
         /// <summary>
         /// Removes every element from the session and resets the index counter to 1.
+        /// Favorites are untouched — they live in <see cref="FavoritesStore"/>, not here,
+        /// which is precisely why "Clear All" cannot reach them.
         /// </summary>
         /// <param name="deleteScreenshots">
         /// When <c>true</c> (the default), screenshot files are deleted from disk.
@@ -112,40 +122,13 @@ namespace UIInspector.Session
             if (deleteScreenshots)
             {
                 foreach (CapturedElement element in _elements)
-                    DeleteScreenshot(element.ScreenshotPath);
+                    ScreenshotCapture.TryDelete(element.ScreenshotPath);
             }
 
             _elements.Clear();
             _nextIndex = 1;
 
             SessionChanged?.Invoke();
-        }
-
-        // =====================================================================
-        // Private helpers
-        // =====================================================================
-
-        /// <summary>
-        /// Attempts to delete a screenshot file. Logs but does not propagate
-        /// exceptions — screenshot cleanup is a best-effort operation.
-        /// </summary>
-        private static void DeleteScreenshot(string path)
-        {
-            if (string.IsNullOrWhiteSpace(path))
-                return;
-
-            try
-            {
-                if (File.Exists(path))
-                {
-                    File.Delete(path);
-                    Debug.WriteLine($"[InspectionSession] Deleted screenshot: {path}");
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"[InspectionSession] Could not delete screenshot '{path}': {ex.Message}");
-            }
         }
     }
 }

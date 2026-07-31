@@ -39,6 +39,13 @@ namespace UIInspector.Inspection
         /// </summary>
         private const int MaxLongEdgePx = 1400;
 
+        /// <summary>
+        /// Name of the subfolder (inside the configured screenshot folder) that holds
+        /// screenshots belonging to favorited elements. Kept out of the main folder so
+        /// <see cref="CleanupOldScreenshots"/> — which does not recurse — leaves them alone.
+        /// </summary>
+        public const string FavoritesSubfolder = "favorites";
+
         // =====================================================================
         // Sequence counter
         // =====================================================================
@@ -136,8 +143,77 @@ namespace UIInspector.Inspection
         }
 
         /// <summary>
+        /// Copies a captured screenshot into the <see cref="FavoritesSubfolder"/> of
+        /// <paramref name="screenshotFolder"/> and returns the absolute path of the copy.
+        ///
+        /// Favorites outlive the run that produced them, so their images cannot stay in
+        /// the capture folder that <see cref="CleanupOldScreenshots"/> prunes on startup.
+        /// The subfolder is safe because that routine is deliberately non-recursive.
+        ///
+        /// Returns <paramref name="sourcePath"/> unchanged when there is nothing to copy
+        /// or the copy fails — the caller then keeps pointing at the original file rather
+        /// than at nothing.
+        /// </summary>
+        public static string CopyToFavorites(string sourcePath, string screenshotFolder)
+        {
+            if (string.IsNullOrWhiteSpace(sourcePath) || !File.Exists(sourcePath))
+                return sourcePath;
+
+            try
+            {
+                string folder = Path.Combine(screenshotFolder, FavoritesSubfolder);
+                EnsureFolder(folder);
+
+                string stem = Path.GetFileNameWithoutExtension(sourcePath);
+                string ext  = Path.GetExtension(sourcePath);
+                string dest = Path.Combine(folder, stem + ext);
+
+                // BuildFilename restarts its sequence counter every run, so an
+                // older favorite may already own this name — suffix until free.
+                for (int n = 2; File.Exists(dest) && n < 1000; n++)
+                    dest = Path.Combine(folder, $"{stem}-{n}{ext}");
+
+                File.Copy(sourcePath, dest, overwrite: false);
+
+                Debug.WriteLine($"[ScreenshotCapture] Preserved favorite screenshot: {dest}");
+                return Path.GetFullPath(dest);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[ScreenshotCapture] Could not preserve '{sourcePath}': {ex.Message}");
+                return sourcePath;
+            }
+        }
+
+        /// <summary>
+        /// Best-effort deletion of a screenshot file. Logs but never propagates
+        /// exceptions — cleanup failing must not abort the operation that asked for it.
+        /// </summary>
+        public static void TryDelete(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+                return;
+
+            try
+            {
+                if (File.Exists(path))
+                {
+                    File.Delete(path);
+                    Debug.WriteLine($"[ScreenshotCapture] Deleted screenshot: {path}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[ScreenshotCapture] Could not delete '{path}': {ex.Message}");
+            }
+        }
+
+        /// <summary>
         /// Deletes PNG files in <paramref name="folder"/> that are older than
         /// <paramref name="maxAgeHours"/> hours.
+        ///
+        /// Intentionally non-recursive: <see cref="FavoritesSubfolder"/> lives beneath
+        /// <paramref name="folder"/> and its contents must never be aged out.
         /// </summary>
         /// <param name="folder">The folder to clean.</param>
         /// <param name="maxAgeHours">Age threshold in hours.</param>

@@ -1,8 +1,8 @@
 # Domain: Session
 
 **Directory:** `Session`
-**Files:** 3
-**Symbols:** 12
+**Files:** 5
+**Symbols:** 24
 
 ## Files
 
@@ -15,11 +15,30 @@
 ### `Session/ClipboardExporter.cs`
 
 **Functions:**
-- `ExportToClipboard` (line 24)
-- `ExportSingleToClipboard` (line 54)
-- `AppendElement` (line 72)
-- `SetClipboardWithRetry` (line 132)
-- `TruncateName` (line 147)
+- `ExportToClipboard` (line 25)
+- `ExportElementsToClipboard` (line 34)
+- `ExportSingleToClipboard` (line 64)
+- `AppendElement` (line 82)
+- `SetClipboardWithRetry` (line 142)
+- `TruncateName` (line 157)
+
+
+### `Session/FavoritesStore.cs`
+
+**Classes:**
+- `FavoritesStore` (line 24)
+- `FavoritesFile` (line 267)
+
+**Functions:**
+- `RectJsonConverter` (line 53)
+- `JsonStringEnumConverter` (line 56)
+- `Load` (line 91)
+- `Add` (line 146)
+- `Remove` (line 160)
+- `UpdateQuery` (line 182)
+- `Clear` (line 202)
+- `Find` (line 219)
+- `Save` (line 232)
 
 
 ### `Session/InspectionSession.cs`
@@ -29,10 +48,15 @@
 
 **Functions:**
 - `Add` (line 53)
-- `Remove` (line 65)
-- `UpdateQuery` (line 87)
-- `Clear` (line 110)
-- `DeleteScreenshot` (line 132)
+- `Remove` (line 70)
+- `UpdateQuery` (line 95)
+- `Clear` (line 120)
+
+
+### `Session/RectJsonConverter.cs`
+
+**Classes:**
+- `RectJsonConverter` (line 21)
 
 
 ## Change Recipe

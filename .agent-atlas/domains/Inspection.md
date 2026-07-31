@@ -2,7 +2,7 @@
 
 **Directory:** `Inspection`
 **Files:** 9
-**Symbols:** 52
+**Symbols:** 54
 
 ## Files
 
@@ -70,22 +70,24 @@
 ### `Inspection/ScreenshotCapture.cs`
 
 **Functions:**
-- `CaptureElement` (line 70)
-- `CleanupOldScreenshots` (line 144)
-- `CaptureFullVirtualScreen` (line 180)
-- `CropAndSave` (line 198)
-- `DrawingRectangle` (line 231)
-- `DrawHighlightBorder` (line 255)
-- `SaveDownscaled` (line 293)
-- `DownscaleForTokens` (line 314)
-- `GetDpiScale` (line 350)
-- `BuildFilename` (line 367)
-- `EnsureFolder` (line 387)
-- `ParseColor` (line 401)
-- `SystemInformation_VirtualScreenLeft` (line 423)
-- `SystemInformation_VirtualScreenTop` (line 424)
-- `SystemInformation_VirtualScreenWidth` (line 425)
-- `SystemInformation_VirtualScreenHeight` (line 426)
+- `CaptureElement` (line 77)
+- `CopyToFavorites` (line 157)
+- `TryDelete` (line 192)
+- `CleanupOldScreenshots` (line 220)
+- `CaptureFullVirtualScreen` (line 256)
+- `CropAndSave` (line 274)
+- `DrawingRectangle` (line 307)
+- `DrawHighlightBorder` (line 331)
+- `SaveDownscaled` (line 369)
+- `DownscaleForTokens` (line 390)
+- `GetDpiScale` (line 426)
+- `BuildFilename` (line 443)
+- `EnsureFolder` (line 463)
+- `ParseColor` (line 477)
+- `SystemInformation_VirtualScreenLeft` (line 499)
+- `SystemInformation_VirtualScreenTop` (line 500)
+- `SystemInformation_VirtualScreenWidth` (line 501)
+- `SystemInformation_VirtualScreenHeight` (line 502)
 
 
 ### `Inspection/SelectorBuilder.cs`
