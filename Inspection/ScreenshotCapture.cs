@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Drawing.Drawing2D;
 using System.IO;
 using System.Threading;
+using UIInspector.Interop;
 using DrawingColor     = System.Drawing.Color;
 using DrawingGraphics  = System.Drawing.Graphics;
 using DrawingBitmap    = System.Drawing.Bitmap;
@@ -12,6 +13,19 @@ using WpfRect          = System.Windows.Rect;
 
 namespace UIInspector.Inspection
 {
+    /// <summary>
+    /// A saved screenshot: where it landed on disk and how large the file actually is.
+    ///
+    /// The pixel size is not derivable from the element's bounds — the image is padded,
+    /// clipped to the virtual screen, and then downscaled (see <see cref="ScreenshotCapture.DownscaleForTokens"/>) —
+    /// so it is carried alongside the path for anything that needs to relate a point in
+    /// the image back to a screen coordinate.
+    /// </summary>
+    /// <param name="Path">Absolute path of the saved PNG.</param>
+    /// <param name="Width">Width in pixels of the saved file.</param>
+    /// <param name="Height">Height in pixels of the saved file.</param>
+    public readonly record struct CaptureResult(string Path, int Width, int Height);
+
     /// <summary>
     /// Captures a screenshot of a UI element's bounding rectangle and saves it as a PNG.
     ///
@@ -73,8 +87,8 @@ namespace UIInspector.Inspection
         /// Optional HTML hex color string for the border (e.g. "#4488FF").
         /// Defaults to "#4488FF" when null or invalid.
         /// </param>
-        /// <returns>Absolute path of the saved PNG file.</returns>
-        public static string CaptureElement(
+        /// <returns>The saved PNG's path and pixel size.</returns>
+        public static CaptureResult CaptureElement(
             WpfRect bounds,
             string  screenshotFolder,
             string? highlightColor = null)
@@ -136,10 +150,10 @@ namespace UIInspector.Inspection
             string filename = BuildFilename();
             string fullPath = Path.Combine(screenshotFolder, filename);
 
-            SaveDownscaled(bitmap, fullPath);
+            var savedSize = SaveDownscaled(bitmap, fullPath, GetDpiScaleForRect(bounds));
 
             Debug.WriteLine($"[ScreenshotCapture] Saved {fullPath}");
-            return Path.GetFullPath(fullPath);
+            return new CaptureResult(Path.GetFullPath(fullPath), savedSize.Width, savedSize.Height);
         }
 
         /// <summary>
@@ -269,9 +283,9 @@ namespace UIInspector.Inspection
 
         /// <summary>
         /// Crops <paramref name="bounds"/> from a pre-captured <paramref name="source"/> bitmap,
-        /// draws the highlight border, saves the result as a PNG, and returns the absolute path.
+        /// draws the highlight border, saves the result as a PNG, and returns its path and size.
         /// </summary>
-        public static string CropAndSave(
+        public static CaptureResult CropAndSave(
             DrawingBitmap source,
             WpfRect        bounds,
             string         screenshotFolder,
@@ -314,9 +328,9 @@ namespace UIInspector.Inspection
             EnsureFolder(screenshotFolder);
             string filename = BuildFilename();
             string fullPath = Path.Combine(screenshotFolder, filename);
-            SaveDownscaled(bitmap, fullPath);
+            var savedSize = SaveDownscaled(bitmap, fullPath, GetDpiScaleForRect(bounds));
             Debug.WriteLine($"[ScreenshotCapture] Saved {fullPath}");
-            return Path.GetFullPath(fullPath);
+            return new CaptureResult(Path.GetFullPath(fullPath), savedSize.Width, savedSize.Height);
         }
 
         // =====================================================================
@@ -366,12 +380,14 @@ namespace UIInspector.Inspection
         /// only a few milliseconds — comfortably inside the window the user spends in
         /// the query dialog.
         /// </summary>
-        private static void SaveDownscaled(DrawingBitmap bitmap, string fullPath)
+        private static System.Drawing.Size SaveDownscaled(
+            DrawingBitmap bitmap, string fullPath, double dpiScale)
         {
-            DrawingBitmap toSave = DownscaleForTokens(bitmap);
+            DrawingBitmap toSave = DownscaleForTokens(bitmap, dpiScale);
             try
             {
                 toSave.Save(fullPath, System.Drawing.Imaging.ImageFormat.Png);
+                return new System.Drawing.Size(toSave.Width, toSave.Height);
             }
             finally
             {
@@ -387,10 +403,9 @@ namespace UIInspector.Inspection
         /// the more aggressive of the two factors and never upscales. When no scaling is
         /// needed the original bitmap is returned unchanged (caller checks by reference).
         /// </summary>
-        private static DrawingBitmap DownscaleForTokens(DrawingBitmap source)
+        private static DrawingBitmap DownscaleForTokens(DrawingBitmap source, double dpiScale)
         {
-            double dpiScale = GetDpiScale();
-            int    longEdge = Math.Max(source.Width, source.Height);
+            int longEdge = Math.Max(source.Width, source.Height);
 
             double dpiFactor  = dpiScale > 1.0 ? 1.0 / dpiScale : 1.0;
             double edgeFactor = longEdge > MaxLongEdgePx ? (double)MaxLongEdgePx / longEdge : 1.0;
@@ -419,12 +434,47 @@ namespace UIInspector.Inspection
         }
 
         /// <summary>
-        /// Reads the primary display's scale factor (1.0 = 100%, 1.5 = 150%, …). Used to
-        /// normalize HiDPI captures back toward 1× so identical UI does not cost extra
-        /// tokens just because the user runs a scaled display. Falls back to 1.0 on error.
+        /// Returns the scale factor (1.0 = 100%, 1.5 = 150%, …) of the monitor that
+        /// contains <paramref name="bounds"/>, falling back to the primary display and
+        /// finally to 1.0.
+        ///
+        /// Two callers depend on this and must agree: the downscaler, which normalizes a
+        /// HiDPI capture back toward 1× so identical UI does not cost extra tokens, and
+        /// the exporter, which converts the element's physical-pixel rectangle into the
+        /// logical units the target app actually lays out in. Resolving per-monitor (not
+        /// from the screen DC, which always reports the *primary* display) is what keeps
+        /// both correct when the element sits on a differently scaled monitor.
         /// </summary>
-        private static double GetDpiScale()
+        public static double GetDpiScaleForRect(WpfRect bounds)
         {
+            try
+            {
+                if (!bounds.IsEmpty)
+                {
+                    var center = new POINT
+                    {
+                        X = (int)Math.Round(bounds.Left + bounds.Width  / 2),
+                        Y = (int)Math.Round(bounds.Top  + bounds.Height / 2),
+                    };
+
+                    IntPtr monitor = NativeMethods.MonitorFromPoint(
+                        center, NativeMethods.MONITOR_DEFAULTTONEAREST);
+
+                    if (monitor != IntPtr.Zero &&
+                        NativeMethods.GetDpiForMonitor(
+                            monitor, NativeMethods.MDT_EFFECTIVE_DPI, out uint dpiX, out _) == 0 &&
+                        dpiX > 0)
+                    {
+                        return dpiX / 96.0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // shcore.dll missing / entry point unavailable — fall through to the DC.
+                Debug.WriteLine($"[ScreenshotCapture] GetDpiForMonitor failed: {ex.Message}");
+            }
+
             try
             {
                 using var g = DrawingGraphics.FromHwnd(IntPtr.Zero);

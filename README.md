@@ -63,9 +63,9 @@ Download or build `UIInspector.exe` and run it — no installer needed. The app 
 - **ClassName**: RichEditD2DPT
 - **Selector**: `Window[@Name='Untitled - Notepad'] > Document > Edit[@Id='15']`
 - **State**: Enabled=true, Visible=true
-- **Bounds**: x:12 y:85 w:800 h:520
+- **Bounds**: x:8 y:57 w:533 h:347 (logical @150% scale; physical x:12 y:85 w:800 h:520)
 - **Process**: notepad (NativeDesktop)
-- **Screenshot**: `C:\Users\...\AppData\Local\Temp\ui-inspector\elem-20260301-143000-001.png`
+- **Screenshot**: `C:\Users\...\AppData\Local\Temp\ui-inspector\elem-20260301-143000-001.png` (544x357 px)
 - **Parent**: Document "Text Editor"
 - **Siblings**: 2 (ScrollBar "Vertical", ScrollBar "Horizontal")
 
@@ -75,6 +75,18 @@ User Query: See screenshot `C:\Users\...\AppData\Local\Temp\ui-inspector\elem-20
 ```
 
 When multiple elements are captured, the header shows the total count and lists all unique process names. Each element block is separated by `---`. If a user query was entered, it is appended after the screenshot path.
+
+#### Three sizes, three meanings
+
+On a scaled display the same element has three different sizes, and mixing them up is the usual source of confusion:
+
+| Number | What it is |
+|---|---|
+| Logical bounds (leading value) | The app's own coordinate space — what you see and what a layout is written in |
+| Physical bounds (in parentheses) | Raw device pixels, exactly what UI Automation reports. This is what real mouse input uses |
+| Screenshot size (after the path) | The PNG on disk, after 8 px padding, clipping to the virtual screen, and downscaling |
+
+The screenshot is deliberately *not* 1:1 with either rectangle — it is shrunk by whichever is more aggressive of the display's DPI factor and a 1400 px long-edge cap, so images stay cheap for vision models. Scale by `screenshot width ÷ padded physical width` to map a point in the image back to the screen. At 100% scaling the two rectangles are identical and only one is printed.
 
 ## Tray Menu
 

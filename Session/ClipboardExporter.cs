@@ -98,11 +98,9 @@ namespace UIInspector.Session
             string visible = elem.IsOffscreen ? "false" : "true";
             sb.AppendLine($"- **State**: Enabled={enabled}, Visible={visible}");
 
-            sb.AppendLine(
-                $"- **Bounds**: x:{elem.BoundingRectangle.X:F0} y:{elem.BoundingRectangle.Y:F0} " +
-                $"w:{elem.BoundingRectangle.Width:F0} h:{elem.BoundingRectangle.Height:F0}");
+            sb.AppendLine($"- **Bounds**: {FormatBounds(elem)}");
             sb.AppendLine($"- **Process**: {elem.ProcessName} ({elem.ProcessType})");
-            sb.AppendLine($"- **Screenshot**: `{elem.ScreenshotPath}`");
+            sb.AppendLine($"- **Screenshot**: `{elem.ScreenshotPath}`{FormatScreenshotSize(elem)}");
 
             if (!string.IsNullOrEmpty(elem.ComponentChain))
                 sb.AppendLine($"- **Component**: {elem.ComponentChain}");
@@ -138,6 +136,45 @@ namespace UIInspector.Session
         // =====================================================================
         // Private helpers
         // =====================================================================
+
+        /// <summary>
+        /// Formats the element's rectangle logical-units-first.
+        ///
+        /// UIA hands a per-monitor-aware process raw physical pixels, which on a scaled
+        /// display match nothing the reader can check: not the app's own coordinates, not
+        /// what the user sees, not the screenshot. So the logical rectangle leads and the
+        /// physical one is kept in parentheses for anything that drives real input.
+        /// At 100% the two are identical and only one is printed.
+        /// </summary>
+        private static string FormatBounds(CapturedElement elem)
+        {
+            var physical = elem.BoundingRectangle;
+
+            if (physical.IsEmpty)
+                return "(unknown)";
+
+            double scale = elem.EffectiveDpiScale;
+            string physicalText =
+                $"x:{physical.X:F0} y:{physical.Y:F0} w:{physical.Width:F0} h:{physical.Height:F0}";
+
+            if (Math.Abs(scale - 1.0) < 0.001)
+                return physicalText;
+
+            var logical = elem.LogicalBounds;
+            return $"x:{logical.X:F0} y:{logical.Y:F0} w:{logical.Width:F0} h:{logical.Height:F0} " +
+                   $"(logical @{scale * 100:F0}% scale; physical {physicalText})";
+        }
+
+        /// <summary>
+        /// Appends the saved PNG's pixel size, which is smaller than both bound
+        /// rectangles once padding, clipping and downscaling have been applied — without
+        /// it there is no way to map a point in the image back to the screen.
+        /// Omitted for captures that predate the field or failed.
+        /// </summary>
+        private static string FormatScreenshotSize(CapturedElement elem) =>
+            elem.ScreenshotWidth > 0 && elem.ScreenshotHeight > 0
+                ? $" ({elem.ScreenshotWidth}x{elem.ScreenshotHeight} px)"
+                : string.Empty;
 
         private static void SetClipboardWithRetry(string text)
         {

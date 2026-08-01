@@ -320,10 +320,10 @@ namespace UIInspector.Tray
                 // ----------------------------------------------------------
                 // Step 6: Capture screenshot
                 // ----------------------------------------------------------
-                string screenshotPath = string.Empty;
+                CaptureResult shot = default;
                 try
                 {
-                    screenshotPath = ScreenshotCapture.CaptureElement(
+                    shot = ScreenshotCapture.CaptureElement(
                         elementInfo.BoundingRectangle,
                         _settings.ScreenshotFolder,
                         _settings.HighlightColor);
@@ -332,6 +332,8 @@ namespace UIInspector.Tray
                 {
                     Debug.WriteLine($"[TrayApplication] CaptureElement failed: {ex.Message}");
                 }
+
+                string screenshotPath = shot.Path ?? string.Empty;
 
                 // ----------------------------------------------------------
                 // Step 7: Build CapturedElement (without query yet)
@@ -352,9 +354,12 @@ namespace UIInspector.Tray
                     IsEnabled           = elementInfo.IsEnabled,
                     IsOffscreen         = elementInfo.IsOffscreen,
                     BoundingRectangle   = elementInfo.BoundingRectangle,
+                    DpiScale            = ScreenshotCapture.GetDpiScaleForRect(elementInfo.BoundingRectangle),
                     ProcessName         = elementInfo.ProcessName,
                     ProcessType         = processType,
                     ScreenshotPath      = screenshotPath,
+                    ScreenshotWidth     = shot.Width,
+                    ScreenshotHeight    = shot.Height,
                     ParentDescription   = parentDescription,
                     SiblingDescriptions = siblingDescriptions,
                     CapturedAt          = DateTime.UtcNow,
@@ -519,10 +524,10 @@ namespace UIInspector.Tray
                 // ----------------------------------------------------------
                 // Step 6: Capture screenshot of the drawn region
                 // ----------------------------------------------------------
-                string screenshotPath = string.Empty;
+                CaptureResult shot = default;
                 try
                 {
-                    screenshotPath = spotResult.FrozenBitmap != null
+                    shot = spotResult.FrozenBitmap != null
                         ? ScreenshotCapture.CropAndSave(
                             spotResult.FrozenBitmap,
                             spotResult.DrawnBounds,
@@ -542,6 +547,8 @@ namespace UIInspector.Tray
                     spotResult.FrozenBitmap?.Dispose();
                 }
 
+                string screenshotPath = shot.Path ?? string.Empty;
+
                 // ----------------------------------------------------------
                 // Step 7: Build CapturedElement
                 // ----------------------------------------------------------
@@ -560,9 +567,12 @@ namespace UIInspector.Tray
                     IsEnabled           = elementInfo?.IsEnabled    ?? false,
                     IsOffscreen         = elementInfo?.IsOffscreen  ?? false,
                     BoundingRectangle   = spotResult.DrawnBounds,
+                    DpiScale            = ScreenshotCapture.GetDpiScaleForRect(spotResult.DrawnBounds),
                     ProcessName         = elementInfo?.ProcessName  ?? string.Empty,
                     ProcessType         = processType,
                     ScreenshotPath      = screenshotPath,
+                    ScreenshotWidth     = shot.Width,
+                    ScreenshotHeight    = shot.Height,
                     ParentDescription   = parentDescription,
                     SiblingDescriptions = siblingDescriptions,
                     CapturedAt          = DateTime.UtcNow,

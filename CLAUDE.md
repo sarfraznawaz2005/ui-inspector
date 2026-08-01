@@ -104,6 +104,16 @@ The tray menu's "Search..." opens `SearchWindow` — a borderless, dark, launche
 - **Mouse wheel is routed via an `IMessageFilter`.** Windows sends `WM_MOUSEWHEEL` to the focused control (always the search box), so without the filter the list would not scroll at all.
 - The window only *decides* — it exposes `ChosenElement` / `ChosenAction` and `TrayApplication` performs the copy or the shell open, keeping every clipboard and `Process.Start` call in one place.
 
+### Coordinate spaces
+
+Three sizes exist for every capture and they are all different on a scaled display. Keep them straight:
+
+- **Physical pixels** — what UIA's `BoundingRectangle` reports to this process (it declares PerMonitorV2), what `CopyFromScreen` copies, and what real mouse input uses. Stored in `CapturedElement.BoundingRectangle`.
+- **Logical units** — physical ÷ `DpiScale`; the app's own coordinate space. Exposed as `CapturedElement.LogicalBounds` and printed *first* by `ClipboardExporter`, because the physical rectangle matches nothing a reader can verify.
+- **Screenshot pixels** — the padded, clipped, downscaled PNG (`ScreenshotWidth`/`Height`). Never 1:1 with either rectangle.
+
+`ScreenshotCapture.GetDpiScaleForRect` is the single source of the scale factor, resolved **per monitor** (`GetDpiForMonitor`, not the screen DC, which only ever reports the primary display). The downscaler and the exporter must keep using the same value or the reported geometry stops matching the image. `DpiScale` is persisted with favorites and deserializes to 0 for files written before it existed — use `EffectiveDpiScale`, never divide by the raw field.
+
 ## Key Design Decisions
 
 - **No external dependencies**: Everything uses .NET Framework libraries for single-EXE portability

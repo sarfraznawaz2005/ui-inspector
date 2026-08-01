@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 using UIInspector.Inspection;
 using WpfRect = System.Windows.Rect;
 
@@ -47,7 +48,50 @@ namespace UIInspector.Session
         // Geometry
         // =====================================================================
 
+        /// <summary>
+        /// The element's rectangle in screen coordinates, in <em>physical pixels</em> —
+        /// UIA reports raw device pixels to a per-monitor-aware process like this one.
+        /// Divide by <see cref="DpiScale"/> for the logical units the target app lays out
+        /// in (and that the user perceives).
+        /// </summary>
         public WpfRect BoundingRectangle { get; set; }
+
+        /// <summary>
+        /// Scale factor of the monitor the element was captured on (1.0 = 100%,
+        /// 2.5 = 250%). Persisted so a restored favorite keeps reporting the geometry it
+        /// was captured with even if the display has since been rescaled.
+        ///
+        /// Favorites written before this field existed deserialize to 0 — treat any
+        /// non-positive value as "unknown" and fall back to 1.0 rather than dividing by it.
+        /// </summary>
+        public double DpiScale { get; set; } = 1.0;
+
+        /// <summary>
+        /// Effective scale, guarding against the 0 that older favorites deserialize to.
+        /// </summary>
+        [JsonIgnore]
+        public double EffectiveDpiScale => DpiScale > 0 ? DpiScale : 1.0;
+
+        /// <summary>
+        /// <see cref="BoundingRectangle"/> converted to logical units. This is what
+        /// matches the app's own coordinate space; the physical rectangle does not
+        /// on any display scaled above 100%.
+        /// </summary>
+        [JsonIgnore]
+        public WpfRect LogicalBounds
+        {
+            get
+            {
+                if (BoundingRectangle.IsEmpty) return WpfRect.Empty;
+
+                double s = EffectiveDpiScale;
+                return new WpfRect(
+                    BoundingRectangle.X      / s,
+                    BoundingRectangle.Y      / s,
+                    BoundingRectangle.Width  / s,
+                    BoundingRectangle.Height / s);
+            }
+        }
 
         // =====================================================================
         // Process
@@ -77,6 +121,16 @@ namespace UIInspector.Session
 
         /// <summary>Absolute path to the PNG file captured for this element.</summary>
         public string ScreenshotPath { get; set; } = "";
+
+        /// <summary>
+        /// Pixel size of the saved PNG. It matches neither the physical nor the logical
+        /// bounds: the capture is padded, clipped to the virtual screen, and then
+        /// downscaled by whichever of the DPI factor and the long-edge cap bites harder.
+        /// Exported so a reader can scale a point in the image back to screen coordinates
+        /// instead of guessing. 0 when the capture failed or predates this field.
+        /// </summary>
+        public int ScreenshotWidth  { get; set; }
+        public int ScreenshotHeight { get; set; }
 
         // =====================================================================
         // User-supplied annotation

@@ -205,6 +205,32 @@ namespace UIInspector.Interop
         [DllImport("user32.dll", SetLastError = true)]
         public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
 
+        // =====================================================================
+        // Per-monitor DPI
+        // =====================================================================
+
+        /// <summary>
+        /// Returns a handle to the monitor containing <paramref name="pt"/>.
+        /// Pass <see cref="MONITOR_DEFAULTTONEAREST"/> so a point that has fallen
+        /// off every display still resolves to a real monitor.
+        /// </summary>
+        [DllImport("user32.dll")]
+        public static extern IntPtr MonitorFromPoint(POINT pt, uint dwFlags);
+
+        public const uint MONITOR_DEFAULTTONEAREST = 0x00000002;
+
+        /// <summary>
+        /// Reads the DPI of a specific monitor. Unlike the screen DC's DpiX — which
+        /// always reports the *primary* display — this is correct on mixed-DPI setups,
+        /// where the element being captured may live on a differently scaled monitor.
+        /// </summary>
+        [DllImport("shcore.dll")]
+        public static extern int GetDpiForMonitor(
+            IntPtr hmonitor, int dpiType, out uint dpiX, out uint dpiY);
+
+        /// <summary>MDT_EFFECTIVE_DPI — the scale factor the user actually selected.</summary>
+        public const int MDT_EFFECTIVE_DPI = 0;
+
         /// <summary>
         /// Brings the specified window to the foreground.
         /// </summary>

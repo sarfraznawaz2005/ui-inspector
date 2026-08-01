@@ -100,7 +100,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 824,
+      "line": 834,
       "symbol": "OnHotkeyPressed",
       "type": "function"
     }
@@ -150,25 +150,25 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 736,
+      "line": 746,
       "symbol": "OnCopyAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 749,
+      "line": 759,
       "symbol": "OnClearAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 795,
+      "line": 805,
       "symbol": "OnClearAllClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 800,
+      "line": 810,
       "symbol": "OnCopyAllClicked",
       "type": "function"
     }
@@ -200,7 +200,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 980,
+      "line": 990,
       "symbol": "DisposeCurrentMenu",
       "type": "function"
     }
@@ -232,7 +232,7 @@
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 192,
+      "line": 206,
       "symbol": "TryDelete",
       "type": "function"
     },
@@ -252,7 +252,7 @@
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 477,
+      "line": 527,
       "symbol": "ParseColor",
       "type": "function"
     },
@@ -328,7 +328,7 @@
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 77,
+      "line": 91,
       "symbol": "CaptureElement",
       "type": "function"
     },
@@ -358,7 +358,7 @@
     },
     {
       "file": "Session/CapturedElement.cs",
-      "line": 14,
+      "line": 15,
       "symbol": "CapturedElement",
       "type": "class"
     },
@@ -382,13 +382,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 862,
+      "line": 872,
       "symbol": "FindElement",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 930,
+      "line": 940,
       "symbol": "BuildElementDescription",
       "type": "function"
     },
@@ -452,8 +452,8 @@
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 426,
-      "symbol": "GetDpiScale",
+      "line": 448,
+      "symbol": "GetDpiScaleForRect",
       "type": "function"
     },
     {
@@ -558,7 +558,7 @@
     },
     {
       "file": "Session/ClipboardExporter.cs",
-      "line": 157,
+      "line": 194,
       "symbol": "TruncateName",
       "type": "function"
     },
@@ -618,13 +618,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 749,
+      "line": 759,
       "symbol": "OnClearAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 795,
+      "line": 805,
       "symbol": "OnClearAllClicked",
       "type": "function"
     }
@@ -648,7 +648,7 @@
   "rectangle": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 307,
+      "line": 321,
       "symbol": "DrawingRectangle",
       "type": "function"
     },
@@ -692,7 +692,7 @@
   "cleanup": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 220,
+      "line": 234,
       "symbol": "CleanupOldScreenshots",
       "type": "function"
     },
@@ -710,7 +710,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 947,
+      "line": 957,
       "symbol": "RunScreenshotCleanup",
       "type": "function"
     }
@@ -718,7 +718,7 @@
   "build": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 443,
+      "line": 493,
       "symbol": "BuildFilename",
       "type": "function"
     },
@@ -766,7 +766,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 930,
+      "line": 940,
       "symbol": "BuildElementDescription",
       "type": "function"
     },
@@ -792,7 +792,7 @@
   "ensure": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 463,
+      "line": 513,
       "symbol": "EnsureFolder",
       "type": "function"
     },
@@ -830,7 +830,7 @@
   "color": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 477,
+      "line": 527,
       "symbol": "ParseColor",
       "type": "function"
     },
@@ -1024,13 +1024,13 @@
     },
     {
       "file": "Session/ClipboardExporter.cs",
-      "line": 157,
+      "line": 194,
       "symbol": "TruncateName",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 944,
+      "line": 954,
       "symbol": "Truncate",
       "type": "function"
     },
@@ -1064,7 +1064,7 @@
   "highlight": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 331,
+      "line": 345,
       "symbol": "DrawHighlightBorder",
       "type": "function"
     },
@@ -1206,7 +1206,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 443,
+      "line": 448,
       "symbol": "OnPickSpotClicked",
       "type": "function"
     }
@@ -1366,7 +1366,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 994,
+      "line": 1004,
       "symbol": "OnTrayIconMouseClick",
       "type": "function"
     }
@@ -1458,7 +1458,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 847,
+      "line": 857,
       "symbol": "OnSessionChanged",
       "type": "function"
     }
@@ -1510,7 +1510,7 @@
     },
     {
       "file": "Session/ClipboardExporter.cs",
-      "line": 142,
+      "line": 179,
       "symbol": "SetClipboardWithRetry",
       "type": "function"
     },
@@ -1548,19 +1548,19 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 648,
+      "line": 658,
       "symbol": "OnEditQueryClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 717,
+      "line": 727,
       "symbol": "OnEditFavoriteQueryClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 876,
+      "line": 886,
       "symbol": "PromptForQuery",
       "type": "function"
     },
@@ -1768,7 +1768,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 994,
+      "line": 1004,
       "symbol": "OnTrayIconMouseClick",
       "type": "function"
     }
@@ -1800,6 +1800,12 @@
     }
   ],
   "rect": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 448,
+      "symbol": "GetDpiScaleForRect",
+      "type": "function"
+    },
     {
       "file": "Picker/SpotPicker.cs",
       "line": 337,
@@ -1960,91 +1966,91 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 443,
+      "line": 448,
       "symbol": "OnPickSpotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 640,
+      "line": 650,
       "symbol": "OnCopySingleClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 648,
+      "line": 658,
       "symbol": "OnEditQueryClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 665,
+      "line": 675,
       "symbol": "OnViewShotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 667,
+      "line": 677,
       "symbol": "OnRemoveClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 676,
+      "line": 686,
       "symbol": "OnFavoriteClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 709,
+      "line": 719,
       "symbol": "OnCopyFavoriteClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 717,
+      "line": 727,
       "symbol": "OnEditFavoriteQueryClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 729,
+      "line": 739,
       "symbol": "OnViewFavoriteShotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 731,
+      "line": 741,
       "symbol": "OnRemoveFavoriteClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 736,
+      "line": 746,
       "symbol": "OnCopyAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 749,
+      "line": 759,
       "symbol": "OnClearAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 764,
+      "line": 774,
       "symbol": "OnSearchClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 795,
+      "line": 805,
       "symbol": "OnClearAllClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 800,
+      "line": 810,
       "symbol": "OnCopyAllClicked",
       "type": "function"
     },
@@ -2058,7 +2064,7 @@
   "copy": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 157,
+      "line": 171,
       "symbol": "CopyToFavorites",
       "type": "function"
     },
@@ -2076,25 +2082,25 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 640,
+      "line": 650,
       "symbol": "OnCopySingleClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 709,
+      "line": 719,
       "symbol": "OnCopyFavoriteClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 736,
+      "line": 746,
       "symbol": "OnCopyAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 800,
+      "line": 810,
       "symbol": "OnCopyAllClicked",
       "type": "function"
     }
@@ -2126,7 +2132,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 847,
+      "line": 857,
       "symbol": "OnSessionChanged",
       "type": "function"
     }
@@ -2164,14 +2170,8 @@
   "save": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 274,
+      "line": 288,
       "symbol": "CropAndSave",
-      "type": "function"
-    },
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 369,
-      "symbol": "SaveDownscaled",
       "type": "function"
     },
     {
@@ -2194,6 +2194,18 @@
     }
   ],
   "format": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 149,
+      "symbol": "FormatBounds",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 174,
+      "symbol": "FormatScreenshotSize",
+      "type": "function"
+    },
     {
       "file": "Settings/SettingsDialog.cs",
       "line": 492,
@@ -2250,31 +2262,31 @@
   "virtual": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 256,
+      "line": 270,
       "symbol": "CaptureFullVirtualScreen",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 499,
+      "line": 549,
       "symbol": "SystemInformation_VirtualScreenLeft",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 500,
+      "line": 550,
       "symbol": "SystemInformation_VirtualScreenTop",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 501,
+      "line": 551,
       "symbol": "SystemInformation_VirtualScreenWidth",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 502,
+      "line": 552,
       "symbol": "SystemInformation_VirtualScreenHeight",
       "type": "function"
     },
@@ -2288,31 +2300,31 @@
   "screen": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 256,
+      "line": 270,
       "symbol": "CaptureFullVirtualScreen",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 499,
+      "line": 549,
       "symbol": "SystemInformation_VirtualScreenLeft",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 500,
+      "line": 550,
       "symbol": "SystemInformation_VirtualScreenTop",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 501,
+      "line": 551,
       "symbol": "SystemInformation_VirtualScreenWidth",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 502,
+      "line": 552,
       "symbol": "SystemInformation_VirtualScreenHeight",
       "type": "function"
     },
@@ -2338,25 +2350,25 @@
   "system": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 499,
+      "line": 549,
       "symbol": "SystemInformation_VirtualScreenLeft",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 500,
+      "line": 550,
       "symbol": "SystemInformation_VirtualScreenTop",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 501,
+      "line": 551,
       "symbol": "SystemInformation_VirtualScreenWidth",
       "type": "function"
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 502,
+      "line": 552,
       "symbol": "SystemInformation_VirtualScreenHeight",
       "type": "function"
     },
@@ -2480,6 +2492,12 @@
       "file": "Picker/OverlayWindow.xaml.cs",
       "line": 160,
       "symbol": "ApplyVirtualScreenBounds",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 149,
+      "symbol": "FormatBounds",
       "type": "function"
     }
   ],
@@ -2628,7 +2646,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 443,
+      "line": 448,
       "symbol": "OnPickSpotClicked",
       "type": "function"
     }
@@ -2705,6 +2723,12 @@
       "line": 146,
       "symbol": "Size",
       "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 174,
+      "symbol": "FormatScreenshotSize",
+      "type": "function"
     }
   ],
   "grow": [
@@ -2780,7 +2804,7 @@
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 256,
+      "line": 270,
       "symbol": "CaptureFullVirtualScreen",
       "type": "function"
     }
@@ -2794,17 +2818,9 @@
     },
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 500,
+      "line": 550,
       "symbol": "SystemInformation_VirtualScreenTop",
       "type": "function"
-    }
-  ],
-  "captured": [
-    {
-      "file": "Session/CapturedElement.cs",
-      "line": 14,
-      "symbol": "CapturedElement",
-      "type": "class"
     }
   ],
   "find": [
@@ -2822,7 +2838,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 862,
+      "line": 872,
       "symbol": "FindElement",
       "type": "function"
     }
@@ -3021,24 +3037,10 @@
       "type": "function"
     }
   ],
-  "capture": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 77,
-      "symbol": "CaptureElement",
-      "type": "function"
-    },
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 256,
-      "symbol": "CaptureFullVirtualScreen",
-      "type": "function"
-    }
-  ],
   "favorites": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 157,
+      "line": 171,
       "symbol": "CopyToFavorites",
       "type": "function"
     },
@@ -3056,13 +3058,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 736,
+      "line": 746,
       "symbol": "OnCopyAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 749,
+      "line": 759,
       "symbol": "OnClearAllFavoritesClicked",
       "type": "function"
     },
@@ -3073,121 +3075,11 @@
       "type": "function"
     }
   ],
-  "delete": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 192,
-      "symbol": "TryDelete",
-      "type": "function"
-    }
-  ],
-  "old": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 220,
-      "symbol": "CleanupOldScreenshots",
-      "type": "function"
-    }
-  ],
-  "screenshots": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 220,
-      "symbol": "CleanupOldScreenshots",
-      "type": "function"
-    }
-  ],
-  "crop": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 274,
-      "symbol": "CropAndSave",
-      "type": "function"
-    }
-  ],
-  "and": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 274,
-      "symbol": "CropAndSave",
-      "type": "function"
-    }
-  ],
-  "drawing": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 307,
-      "symbol": "DrawingRectangle",
-      "type": "function"
-    }
-  ],
-  "draw": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 331,
-      "symbol": "DrawHighlightBorder",
-      "type": "function"
-    }
-  ],
-  "border": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 331,
-      "symbol": "DrawHighlightBorder",
-      "type": "function"
-    }
-  ],
-  "downscaled": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 369,
-      "symbol": "SaveDownscaled",
-      "type": "function"
-    }
-  ],
-  "downscale": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 390,
-      "symbol": "DownscaleForTokens",
-      "type": "function"
-    }
-  ],
-  "for": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 390,
-      "symbol": "DownscaleForTokens",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 876,
-      "symbol": "PromptForQuery",
-      "type": "function"
-    }
-  ],
-  "tokens": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 390,
-      "symbol": "DownscaleForTokens",
-      "type": "function"
-    }
-  ],
-  "dpi": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 426,
-      "symbol": "GetDpiScale",
-      "type": "function"
-    }
-  ],
   "scale": [
     {
       "file": "Inspection/ScreenshotCapture.cs",
-      "line": 426,
-      "symbol": "GetDpiScale",
+      "line": 448,
+      "symbol": "GetDpiScaleForRect",
       "type": "function"
     },
     {
@@ -3200,72 +3092,6 @@
       "file": "Search/SearchWindow.cs",
       "line": 486,
       "symbol": "Scale",
-      "type": "function"
-    }
-  ],
-  "filename": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 443,
-      "symbol": "BuildFilename",
-      "type": "function"
-    }
-  ],
-  "folder": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 463,
-      "symbol": "EnsureFolder",
-      "type": "function"
-    }
-  ],
-  "information": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 499,
-      "symbol": "SystemInformation_VirtualScreenLeft",
-      "type": "function"
-    },
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 500,
-      "symbol": "SystemInformation_VirtualScreenTop",
-      "type": "function"
-    },
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 501,
-      "symbol": "SystemInformation_VirtualScreenWidth",
-      "type": "function"
-    },
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 502,
-      "symbol": "SystemInformation_VirtualScreenHeight",
-      "type": "function"
-    }
-  ],
-  "left": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 499,
-      "symbol": "SystemInformation_VirtualScreenLeft",
-      "type": "function"
-    }
-  ],
-  "width": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 501,
-      "symbol": "SystemInformation_VirtualScreenWidth",
-      "type": "function"
-    }
-  ],
-  "height": [
-    {
-      "file": "Inspection/ScreenshotCapture.cs",
-      "line": 502,
-      "symbol": "SystemInformation_VirtualScreenHeight",
       "type": "function"
     }
   ],
@@ -3314,7 +3140,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 764,
+      "line": 774,
       "symbol": "OnSearchClicked",
       "type": "function"
     }
@@ -3438,13 +3264,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 665,
+      "line": 675,
       "symbol": "OnViewShotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 729,
+      "line": 739,
       "symbol": "OnViewFavoriteShotClicked",
       "type": "function"
     }
@@ -3699,98 +3525,6 @@
       "type": "function"
     }
   ],
-  "export": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 25,
-      "symbol": "ExportToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 34,
-      "symbol": "ExportElementsToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 64,
-      "symbol": "ExportSingleToClipboard",
-      "type": "function"
-    }
-  ],
-  "clipboard": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 25,
-      "symbol": "ExportToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 34,
-      "symbol": "ExportElementsToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 64,
-      "symbol": "ExportSingleToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 142,
-      "symbol": "SetClipboardWithRetry",
-      "type": "function"
-    }
-  ],
-  "elements": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 34,
-      "symbol": "ExportElementsToClipboard",
-      "type": "function"
-    }
-  ],
-  "single": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 64,
-      "symbol": "ExportSingleToClipboard",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 640,
-      "symbol": "OnCopySingleClicked",
-      "type": "function"
-    }
-  ],
-  "append": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 82,
-      "symbol": "AppendElement",
-      "type": "function"
-    }
-  ],
-  "with": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 142,
-      "symbol": "SetClipboardWithRetry",
-      "type": "function"
-    }
-  ],
-  "retry": [
-    {
-      "file": "Session/ClipboardExporter.cs",
-      "line": 142,
-      "symbol": "SetClipboardWithRetry",
-      "type": "function"
-    }
-  ],
   "store": [
     {
       "file": "Session/FavoritesStore.cs",
@@ -3876,13 +3610,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 667,
+      "line": 677,
       "symbol": "OnRemoveClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 731,
+      "line": 741,
       "symbol": "OnRemoveFavoriteClicked",
       "type": "function"
     }
@@ -3918,7 +3652,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 994,
+      "line": 1004,
       "symbol": "OnTrayIconMouseClick",
       "type": "function"
     },
@@ -3927,28 +3661,6 @@
       "line": 17,
       "symbol": "TrayMenuCallbacks",
       "type": "class"
-    }
-  ],
-  "application": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 32,
-      "symbol": "TrayApplication",
-      "type": "class"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 71,
-      "symbol": "TrayApplication",
-      "type": "function"
-    }
-  ],
-  "count": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 128,
-      "symbol": "UpdateElementCount",
-      "type": "function"
     }
   ],
   "menu": [
@@ -3960,7 +3672,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 980,
+      "line": 990,
       "symbol": "DisposeCurrentMenu",
       "type": "function"
     },
@@ -3981,152 +3693,6 @@
       "line": 17,
       "symbol": "TrayMenuCallbacks",
       "type": "class"
-    }
-  ],
-  "edit": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 648,
-      "symbol": "OnEditQueryClicked",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 717,
-      "symbol": "OnEditFavoriteQueryClicked",
-      "type": "function"
-    }
-  ],
-  "shot": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 665,
-      "symbol": "OnViewShotClicked",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 729,
-      "symbol": "OnViewFavoriteShotClicked",
-      "type": "function"
-    }
-  ],
-  "favorite": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 676,
-      "symbol": "OnFavoriteClicked",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 709,
-      "symbol": "OnCopyFavoriteClicked",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 717,
-      "symbol": "OnEditFavoriteQueryClicked",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 729,
-      "symbol": "OnViewFavoriteShotClicked",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 731,
-      "symbol": "OnRemoveFavoriteClicked",
-      "type": "function"
-    }
-  ],
-  "pressed": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 824,
-      "symbol": "OnHotkeyPressed",
-      "type": "function"
-    }
-  ],
-  "prompt": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 876,
-      "symbol": "PromptForQuery",
-      "type": "function"
-    }
-  ],
-  "open": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 899,
-      "symbol": "OpenScreenshot",
-      "type": "function"
-    }
-  ],
-  "screenshot": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 899,
-      "symbol": "OpenScreenshot",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 947,
-      "symbol": "RunScreenshotCleanup",
-      "type": "function"
-    }
-  ],
-  "description": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 930,
-      "symbol": "BuildElementDescription",
-      "type": "function"
-    }
-  ],
-  "run": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 947,
-      "symbol": "RunScreenshotCleanup",
-      "type": "function"
-    }
-  ],
-  "refresh": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 965,
-      "symbol": "RefreshTooltip",
-      "type": "function"
-    }
-  ],
-  "tooltip": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 965,
-      "symbol": "RefreshTooltip",
-      "type": "function"
-    }
-  ],
-  "current": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 980,
-      "symbol": "DisposeCurrentMenu",
-      "type": "function"
-    }
-  ],
-  "click": [
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 994,
-      "symbol": "OnTrayIconMouseClick",
-      "type": "function"
     }
   ],
   "item": [
@@ -4157,6 +3723,468 @@
       "line": 17,
       "symbol": "TrayMenuCallbacks",
       "type": "class"
+    }
+  ],
+  "capture": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 91,
+      "symbol": "CaptureElement",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 270,
+      "symbol": "CaptureFullVirtualScreen",
+      "type": "function"
+    }
+  ],
+  "delete": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 206,
+      "symbol": "TryDelete",
+      "type": "function"
+    }
+  ],
+  "old": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 234,
+      "symbol": "CleanupOldScreenshots",
+      "type": "function"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 234,
+      "symbol": "CleanupOldScreenshots",
+      "type": "function"
+    }
+  ],
+  "crop": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 288,
+      "symbol": "CropAndSave",
+      "type": "function"
+    }
+  ],
+  "and": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 288,
+      "symbol": "CropAndSave",
+      "type": "function"
+    }
+  ],
+  "drawing": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 321,
+      "symbol": "DrawingRectangle",
+      "type": "function"
+    }
+  ],
+  "draw": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 345,
+      "symbol": "DrawHighlightBorder",
+      "type": "function"
+    }
+  ],
+  "border": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 345,
+      "symbol": "DrawHighlightBorder",
+      "type": "function"
+    }
+  ],
+  "downscale": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 406,
+      "symbol": "DownscaleForTokens",
+      "type": "function"
+    }
+  ],
+  "for": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 406,
+      "symbol": "DownscaleForTokens",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 448,
+      "symbol": "GetDpiScaleForRect",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 886,
+      "symbol": "PromptForQuery",
+      "type": "function"
+    }
+  ],
+  "tokens": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 406,
+      "symbol": "DownscaleForTokens",
+      "type": "function"
+    }
+  ],
+  "dpi": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 448,
+      "symbol": "GetDpiScaleForRect",
+      "type": "function"
+    }
+  ],
+  "filename": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 493,
+      "symbol": "BuildFilename",
+      "type": "function"
+    }
+  ],
+  "folder": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 513,
+      "symbol": "EnsureFolder",
+      "type": "function"
+    }
+  ],
+  "information": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 549,
+      "symbol": "SystemInformation_VirtualScreenLeft",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 550,
+      "symbol": "SystemInformation_VirtualScreenTop",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 551,
+      "symbol": "SystemInformation_VirtualScreenWidth",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 552,
+      "symbol": "SystemInformation_VirtualScreenHeight",
+      "type": "function"
+    }
+  ],
+  "left": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 549,
+      "symbol": "SystemInformation_VirtualScreenLeft",
+      "type": "function"
+    }
+  ],
+  "width": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 551,
+      "symbol": "SystemInformation_VirtualScreenWidth",
+      "type": "function"
+    }
+  ],
+  "height": [
+    {
+      "file": "Inspection/ScreenshotCapture.cs",
+      "line": 552,
+      "symbol": "SystemInformation_VirtualScreenHeight",
+      "type": "function"
+    }
+  ],
+  "captured": [
+    {
+      "file": "Session/CapturedElement.cs",
+      "line": 15,
+      "symbol": "CapturedElement",
+      "type": "class"
+    }
+  ],
+  "export": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 25,
+      "symbol": "ExportToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 34,
+      "symbol": "ExportElementsToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 64,
+      "symbol": "ExportSingleToClipboard",
+      "type": "function"
+    }
+  ],
+  "clipboard": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 25,
+      "symbol": "ExportToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 34,
+      "symbol": "ExportElementsToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 64,
+      "symbol": "ExportSingleToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 179,
+      "symbol": "SetClipboardWithRetry",
+      "type": "function"
+    }
+  ],
+  "elements": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 34,
+      "symbol": "ExportElementsToClipboard",
+      "type": "function"
+    }
+  ],
+  "single": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 64,
+      "symbol": "ExportSingleToClipboard",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 650,
+      "symbol": "OnCopySingleClicked",
+      "type": "function"
+    }
+  ],
+  "append": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 82,
+      "symbol": "AppendElement",
+      "type": "function"
+    }
+  ],
+  "screenshot": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 174,
+      "symbol": "FormatScreenshotSize",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 909,
+      "symbol": "OpenScreenshot",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 957,
+      "symbol": "RunScreenshotCleanup",
+      "type": "function"
+    }
+  ],
+  "with": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 179,
+      "symbol": "SetClipboardWithRetry",
+      "type": "function"
+    }
+  ],
+  "retry": [
+    {
+      "file": "Session/ClipboardExporter.cs",
+      "line": 179,
+      "symbol": "SetClipboardWithRetry",
+      "type": "function"
+    }
+  ],
+  "application": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 32,
+      "symbol": "TrayApplication",
+      "type": "class"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 71,
+      "symbol": "TrayApplication",
+      "type": "function"
+    }
+  ],
+  "count": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 128,
+      "symbol": "UpdateElementCount",
+      "type": "function"
+    }
+  ],
+  "edit": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 658,
+      "symbol": "OnEditQueryClicked",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 727,
+      "symbol": "OnEditFavoriteQueryClicked",
+      "type": "function"
+    }
+  ],
+  "shot": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 675,
+      "symbol": "OnViewShotClicked",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 739,
+      "symbol": "OnViewFavoriteShotClicked",
+      "type": "function"
+    }
+  ],
+  "favorite": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 686,
+      "symbol": "OnFavoriteClicked",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 719,
+      "symbol": "OnCopyFavoriteClicked",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 727,
+      "symbol": "OnEditFavoriteQueryClicked",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 739,
+      "symbol": "OnViewFavoriteShotClicked",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 741,
+      "symbol": "OnRemoveFavoriteClicked",
+      "type": "function"
+    }
+  ],
+  "pressed": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 834,
+      "symbol": "OnHotkeyPressed",
+      "type": "function"
+    }
+  ],
+  "prompt": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 886,
+      "symbol": "PromptForQuery",
+      "type": "function"
+    }
+  ],
+  "open": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 909,
+      "symbol": "OpenScreenshot",
+      "type": "function"
+    }
+  ],
+  "description": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 940,
+      "symbol": "BuildElementDescription",
+      "type": "function"
+    }
+  ],
+  "run": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 957,
+      "symbol": "RunScreenshotCleanup",
+      "type": "function"
+    }
+  ],
+  "refresh": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 975,
+      "symbol": "RefreshTooltip",
+      "type": "function"
+    }
+  ],
+  "tooltip": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 975,
+      "symbol": "RefreshTooltip",
+      "type": "function"
+    }
+  ],
+  "current": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 990,
+      "symbol": "DisposeCurrentMenu",
+      "type": "function"
+    }
+  ],
+  "click": [
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 1004,
+      "symbol": "OnTrayIconMouseClick",
+      "type": "function"
     }
   ]
 }
