@@ -23,5 +23,13 @@ namespace UIInspector.Inspection
         int             ProcessId,
         string          ProcessName,
         AutomationElement RawElement
-    );
+    )
+    {
+        /// <summary>
+        /// True when the window belongs to a process with higher rights (e.g. an admin
+        /// app) and Windows blocked UIA access inside it, so this describes the whole
+        /// top-level window only.
+        /// </summary>
+        public bool IsRestricted { get; init; }
+    }
 }

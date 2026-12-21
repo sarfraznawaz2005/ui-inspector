@@ -102,12 +102,27 @@ namespace UIInspector.Picker
 
             long exStyle = (long)NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GWL_EXSTYLE);
 
+            // NOACTIVATE goes with TRANSPARENT: a click on the interactive overlay may
+            // activate it, so after a click over an admin app, Escape reaches it.
             if (interactive)
-                exStyle &= ~NativeMethods.WS_EX_TRANSPARENT;   // allow mouse input
+                exStyle &= ~(NativeMethods.WS_EX_TRANSPARENT | NativeMethods.WS_EX_NOACTIVATE);
             else
-                exStyle |= NativeMethods.WS_EX_TRANSPARENT;    // pass through
+                exStyle |= NativeMethods.WS_EX_TRANSPARENT | NativeMethods.WS_EX_NOACTIVATE;
 
             NativeMethods.SetWindowLongPtr(hwnd, NativeMethods.GWL_EXSTYLE, new IntPtr(exStyle));
+        }
+
+        /// <summary>
+        /// Makes the whole overlay catch the mouse (or stops it). Low-level hooks get no
+        /// input over admin windows (UIPI), so the overlay must receive the clicks itself.
+        /// Alpha 1 is needed because layered pixels with alpha 0 never get mouse input.
+        /// </summary>
+        public void SetCatchMouse(bool on)
+        {
+            Background = on
+                ? new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(1, 0, 0, 0))
+                : System.Windows.Media.Brushes.Transparent;
+            SetInteractive(on);
         }
 
         // =====================================================================

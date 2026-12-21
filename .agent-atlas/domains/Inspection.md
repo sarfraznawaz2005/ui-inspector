@@ -10,12 +10,12 @@
 
 **Functions:**
 - `InspectAtPoint` (line 42)
-- `WpfPoint` (line 62)
-- `ExtractElementInfo` (line 137)
-- `GetStringProperty` (line 213)
-- `GetBoolProperty` (line 226)
-- `TryGetNameFromChildren` (line 244)
-- `GetProcessName` (line 287)
+- `WpfPoint` (line 65)
+- `ExtractElementInfo` (line 151)
+- `GetStringProperty` (line 227)
+- `GetBoolProperty` (line 240)
+- `TryGetNameFromChildren` (line 258)
+- `GetProcessName` (line 301)
 
 
 ### `Inspection/Cdp/CdpDiscovery.cs`

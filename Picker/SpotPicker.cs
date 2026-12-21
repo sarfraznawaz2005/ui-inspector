@@ -44,10 +44,11 @@ namespace UIInspector.Picker
     /// Orchestrates a spot-picking session in which the user draws a rectangular
     /// selection over any area of the screen.
     ///
-    /// Uses the same WH_MOUSE_LL hook technique as <see cref="ElementPicker"/> so
-    /// that the overlay can remain fully transparent — WPF native mouse events are
-    /// never used, because layered windows with alpha=0 pixels are click-through
-    /// at the Windows compositor level regardless of WS_EX_TRANSPARENT.
+    /// Input comes from WH_MOUSE_LL / WH_KEYBOARD_LL hooks and, as a fallback, from
+    /// WPF events on the overlay. The overlay shows the opaque frozen screen, so it
+    /// can take the mouse itself. The fallback matters over admin windows: Windows
+    /// (UIPI) gives the hooks no input there. Down/up are suppressed by the hook, so
+    /// each click reaches only one path; the handlers are idempotent anyway.
     /// </summary>
     public sealed class SpotPicker : IDisposable
     {
@@ -124,10 +125,14 @@ namespace UIInspector.Picker
                     _overlay.SetFrozenBackground(frozenBitmap);
                     _selectionRect = CreateSelectionRect(settings);
                     _overlay.Canvas.Children.Add(_selectionRect);
+                    _overlay.MouseLeftButtonDown  += (_, _) => { if (NativeMethods.GetCursorPos(out POINT p)) OnLeftDown(p); };
+                    _overlay.MouseMove            += (_, _) => { if (NativeMethods.GetCursorPos(out POINT p)) OnMove(p); };
+                    _overlay.MouseLeftButtonUp    += (_, _) => { if (NativeMethods.GetCursorPos(out POINT p)) OnLeftUp(p); };
+                    _overlay.MouseRightButtonDown += (_, _) => Cancel();
+                    _overlay.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) Cancel(); };
                     _overlay.ShowOverlay();
-                    // WS_EX_TRANSPARENT is intentionally kept: the overlay stays
-                    // transparent and click-through; the low-level mouse hook below
-                    // captures all mouse events at the system level instead.
+                    // No Activate(): taking focus would close menus open in the target app.
+                    _overlay.SetInteractive(true);
                 });
 
                 SetCrosshairCursor();
@@ -228,81 +233,26 @@ namespace UIInspector.Picker
 
                 if (msg == NativeMethods.WM_LBUTTONDOWN)
                 {
-                    _dragStartPx = hs.pt;
-                    _isDragging  = true;
-                    UpdateSelectionRect(hs.pt, hs.pt);
+                    OnLeftDown(hs.pt);
                     // Suppress: don't let the click reach the window under the cursor.
                     return new IntPtr(1);
                 }
-                else if (msg == NativeMethods.WM_MOUSEMOVE && _isDragging)
+                else if (msg == NativeMethods.WM_MOUSEMOVE)
                 {
-                    UpdateSelectionRect(_dragStartPx, hs.pt);
                     // Pass mouse-move through so cursor movement feels natural.
                     // No selection can start in the underlying window because it
                     // never received WM_LBUTTONDOWN (suppressed above).
+                    OnMove(hs.pt);
                 }
                 else if (msg == NativeMethods.WM_LBUTTONUP && _isDragging)
                 {
-                    _isDragging = false;
-                    POINT end = hs.pt;
-
-                    double dx = Math.Abs(end.X - _dragStartPx.X);
-                    double dy = Math.Abs(end.Y - _dragStartPx.Y);
-
-                    if (dx < MinDragPixels || dy < MinDragPixels)
-                    {
-                        // Accidental click — hide rect and let user try again.
-                        HideSelectionRect();
-                    }
-                    else
-                    {
-                        double left = Math.Min(_dragStartPx.X, end.X);
-                        double top  = Math.Min(_dragStartPx.Y, end.Y);
-                        var drawnBounds = new WpfRect(left, top, dx, dy);
-
-                        // Inspect + resolve on background thread so we don't
-                        // block the hook callback.
-                        _ = Task.Run(async () =>
-                        {
-                            var center = new WpfPoint(
-                                drawnBounds.X + drawnBounds.Width  / 2.0,
-                                drawnBounds.Y + drawnBounds.Height / 2.0);
-
-                            ElementInfo? detected = null;
-                            try
-                            {
-                                // Defence in depth: InspectAtPoint already enforces its
-                                // own timeout, but a region capture must never depend on
-                                // it. Race it against an outer guard so we always resolve
-                                // the result, close the overlay, and reach the query
-                                // dialog — at worst with the drawn region only.
-                                Task<ElementInfo?> inspect = AutomationInspector.InspectAtPoint(center);
-                                Task finished = await Task.WhenAny(inspect, Task.Delay(TimeSpan.FromSeconds(3)));
-
-                                if (finished == inspect)
-                                    detected = await inspect;
-                                else
-                                    Debug.WriteLine("[SpotPicker] Inspection exceeded fallback timeout; capturing region only.");
-                            }
-                            catch (Exception ex)
-                            {
-                                Debug.WriteLine($"[SpotPicker] InspectAtPoint failed: {ex.Message}");
-                            }
-
-                            _tcs?.TrySetResult(new SpotResult
-                            {
-                                DrawnBounds     = drawnBounds,
-                                DetectedElement = detected,
-                            });
-                        });
-                    }
+                    OnLeftUp(hs.pt);
                     // Suppress: don't let the button-up reach the window under the cursor.
                     return new IntPtr(1);
                 }
                 else if (msg == NativeMethods.WM_RBUTTONDOWN)
                 {
-                    _isDragging = false;
-                    _tcs?.TrySetResult(null);
+                    Cancel();
                     // Suppress to avoid triggering a context menu.
                     return new IntPtr(1);
                 }
@@ -311,16 +261,94 @@ namespace UIInspector.Picker
             return NativeMethods.CallNextHookEx(_mouseHookHandle, nCode, wParam, lParam);
         }
 
+        private void OnLeftDown(POINT pt)
+        {
+            if (!_sessionActive) return;
+            _dragStartPx = pt;
+            _isDragging  = true;
+            UpdateSelectionRect(pt, pt);
+        }
+
+        private void OnMove(POINT pt)
+        {
+            if (_sessionActive && _isDragging)
+                UpdateSelectionRect(_dragStartPx, pt);
+        }
+
+        private void Cancel()
+        {
+            _isDragging = false;
+            _tcs?.TrySetResult(null);
+        }
+
+        private void OnLeftUp(POINT end)
+        {
+            if (!_sessionActive || !_isDragging) return;
+            _isDragging = false;
+
+            double dx = Math.Abs(end.X - _dragStartPx.X);
+            double dy = Math.Abs(end.Y - _dragStartPx.Y);
+
+            if (dx < MinDragPixels || dy < MinDragPixels)
+            {
+                // Accidental click — hide rect and let user try again.
+                HideSelectionRect();
+            }
+            else
+            {
+                double left = Math.Min(_dragStartPx.X, end.X);
+                double top  = Math.Min(_dragStartPx.Y, end.Y);
+                var drawnBounds = new WpfRect(left, top, dx, dy);
+
+                // Inspect + resolve on background thread so we don't
+                // block the hook callback.
+                _ = Task.Run(async () =>
+                {
+                    var center = new WpfPoint(
+                        drawnBounds.X + drawnBounds.Width  / 2.0,
+                        drawnBounds.Y + drawnBounds.Height / 2.0);
+
+                    ElementInfo? detected = null;
+                    try
+                    {
+                        // The overlay is hit-testable now, so WindowFromPoint would return
+                        // it and inspection would only see our own window.
+                        WpfApp.Current?.Dispatcher.Invoke(() => _overlay?.SetInteractive(false));
+
+                        // Defence in depth: InspectAtPoint already enforces its
+                        // own timeout, but a region capture must never depend on
+                        // it. Race it against an outer guard so we always resolve
+                        // the result, close the overlay, and reach the query
+                        // dialog — at worst with the drawn region only.
+                        Task<ElementInfo?> inspect = AutomationInspector.InspectAtPoint(center);
+                        Task finished = await Task.WhenAny(inspect, Task.Delay(TimeSpan.FromSeconds(3)));
+
+                        if (finished == inspect)
+                            detected = await inspect;
+                        else
+                            Debug.WriteLine("[SpotPicker] Inspection exceeded fallback timeout; capturing region only.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.WriteLine($"[SpotPicker] InspectAtPoint failed: {ex.Message}");
+                    }
+
+                    _tcs?.TrySetResult(new SpotResult
+                    {
+                        DrawnBounds     = drawnBounds,
+                        DetectedElement = detected,
+                    });
+                });
+            }
+        }
+
         private IntPtr KeyboardHookCallback(int nCode, IntPtr wParam, IntPtr lParam)
         {
             if (nCode >= 0 && _sessionActive && (int)wParam == NativeMethods.WM_KEYDOWN)
             {
                 var ks = Marshal.PtrToStructure<KBDLLHOOKSTRUCT>(lParam);
                 if (ks.vkCode == VK_ESCAPE)
-                {
-                    _isDragging = false;
-                    _tcs?.TrySetResult(null);
-                }
+                    Cancel();
             }
 
             return NativeMethods.CallNextHookEx(_keyboardHookHandle, nCode, wParam, lParam);

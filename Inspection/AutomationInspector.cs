@@ -58,8 +58,22 @@ namespace UIInspector.Inspection
             return await RunWithTimeout(
                 () =>
                 {
-                    AutomationElement? element = AutomationElement.FromPoint(
-                        new WpfPoint(screenPoint.X, screenPoint.Y));
+                    AutomationElement? element;
+                    try
+                    {
+                        element = AutomationElement.FromPoint(
+                            new WpfPoint(screenPoint.X, screenPoint.Y));
+                    }
+                    catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or UnauthorizedAccessException)
+                    {
+                        // "Access is denied": the window belongs to an admin process and UIPI
+                        // blocks reading inside it. The top-level window is still readable.
+                        IntPtr root = NativeMethods.GetAncestor(hwnd, NativeMethods.GA_ROOT);
+                        ElementInfo? window = root == IntPtr.Zero
+                            ? null
+                            : ExtractElementInfo(AutomationElement.FromHandle(root));
+                        return window == null ? null : window with { IsRestricted = true };
+                    }
 
                     return element == null ? null : ExtractElementInfo(element);
                 },

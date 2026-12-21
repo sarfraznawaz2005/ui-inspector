@@ -194,7 +194,7 @@
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 93,
+      "line": 94,
       "symbol": "Dispose",
       "type": "function"
     },
@@ -214,7 +214,7 @@
     },
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 244,
+      "line": 258,
       "symbol": "TryGetNameFromChildren",
       "type": "function"
     },
@@ -281,42 +281,10 @@
       "type": "function"
     }
   ],
-  "wpf": [
-    {
-      "file": "Inspection/AutomationInspector.cs",
-      "line": 62,
-      "symbol": "WpfPoint",
-      "type": "function"
-    },
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 119,
-      "symbol": "EnsureWpfDispatcher",
-      "type": "function"
-    },
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 164,
-      "symbol": "EnsureWpfDispatcher",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 119,
-      "symbol": "EnsureWpfDispatcher",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 166,
-      "symbol": "EnsureWpfDispatcher",
-      "type": "function"
-    }
-  ],
   "element": [
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 137,
+      "line": 151,
       "symbol": "ExtractElementInfo",
       "type": "function"
     },
@@ -402,7 +370,7 @@
   "info": [
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 137,
+      "line": 151,
       "symbol": "ExtractElementInfo",
       "type": "function"
     },
@@ -422,25 +390,25 @@
   "get": [
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 213,
+      "line": 227,
       "symbol": "GetStringProperty",
       "type": "function"
     },
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 226,
+      "line": 240,
       "symbol": "GetBoolProperty",
       "type": "function"
     },
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 244,
+      "line": 258,
       "symbol": "TryGetNameFromChildren",
       "type": "function"
     },
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 287,
+      "line": 301,
       "symbol": "GetProcessName",
       "type": "function"
     },
@@ -508,7 +476,7 @@
   "string": [
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 213,
+      "line": 227,
       "symbol": "GetStringProperty",
       "type": "function"
     },
@@ -528,13 +496,13 @@
   "name": [
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 244,
+      "line": 258,
       "symbol": "TryGetNameFromChildren",
       "type": "function"
     },
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 287,
+      "line": 301,
       "symbol": "GetProcessName",
       "type": "function"
     },
@@ -572,7 +540,7 @@
   "process": [
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 287,
+      "line": 301,
       "symbol": "GetProcessName",
       "type": "function"
     },
@@ -698,13 +666,13 @@
     },
     {
       "file": "Picker/ElementPicker.cs",
-      "line": 329,
+      "line": 347,
       "symbol": "CleanupSession",
       "type": "function"
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 398,
+      "line": 426,
       "symbol": "CleanupSession",
       "type": "function"
     },
@@ -804,19 +772,19 @@
     },
     {
       "file": "Picker/ElementPicker.cs",
-      "line": 164,
+      "line": 168,
       "symbol": "EnsureWpfDispatcher",
       "type": "function"
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 119,
+      "line": 120,
       "symbol": "EnsureWpfDispatcher",
       "type": "function"
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 166,
+      "line": 171,
       "symbol": "EnsureWpfDispatcher",
       "type": "function"
     },
@@ -1084,7 +1052,7 @@
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 482,
+      "line": 510,
       "symbol": "CreateSelectionRect",
       "type": "function"
     },
@@ -1122,7 +1090,7 @@
     },
     {
       "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 160,
+      "line": 175,
       "symbol": "ApplyVirtualScreenBounds",
       "type": "function"
     },
@@ -1153,32 +1121,6 @@
       "type": "function"
     }
   ],
-  "picker": [
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 34,
-      "symbol": "ElementPicker",
-      "type": "class"
-    },
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 84,
-      "symbol": "ElementPicker",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 52,
-      "symbol": "SpotPicker",
-      "type": "class"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 91,
-      "symbol": "SpotPicker",
-      "type": "function"
-    }
-  ],
   "pick": [
     {
       "file": "Inspection/Cdp/CdpDiscovery.cs",
@@ -1194,7 +1136,7 @@
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 103,
+      "line": 104,
       "symbol": "PickAsync",
       "type": "function"
     },
@@ -1268,99 +1210,27 @@
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 103,
+      "line": 104,
       "symbol": "PickAsync",
-      "type": "function"
-    }
-  ],
-  "dispatcher": [
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 119,
-      "symbol": "EnsureWpfDispatcher",
-      "type": "function"
-    },
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 164,
-      "symbol": "EnsureWpfDispatcher",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 119,
-      "symbol": "EnsureWpfDispatcher",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 166,
-      "symbol": "EnsureWpfDispatcher",
-      "type": "function"
-    }
-  ],
-  "poll": [
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 199,
-      "symbol": "OnPollTimerTick",
-      "type": "function"
-    }
-  ],
-  "timer": [
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 199,
-      "symbol": "OnPollTimerTick",
-      "type": "function"
-    }
-  ],
-  "tick": [
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 199,
-      "symbol": "OnPollTimerTick",
-      "type": "function"
-    }
-  ],
-  "install": [
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 246,
-      "symbol": "InstallHooks",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 192,
-      "symbol": "InstallHooks",
-      "type": "function"
-    }
-  ],
-  "hooks": [
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 246,
-      "symbol": "InstallHooks",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 192,
-      "symbol": "InstallHooks",
       "type": "function"
     }
   ],
   "mouse": [
     {
       "file": "Picker/ElementPicker.cs",
-      "line": 280,
+      "line": 298,
       "symbol": "MouseHookCallback",
       "type": "function"
     },
     {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 120,
+      "symbol": "SetCatchMouse",
+      "type": "function"
+    },
+    {
       "file": "Picker/SpotPicker.cs",
-      "line": 222,
+      "line": 227,
       "symbol": "MouseHookCallback",
       "type": "function"
     },
@@ -1371,82 +1241,16 @@
       "type": "function"
     }
   ],
-  "hook": [
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 280,
-      "symbol": "MouseHookCallback",
-      "type": "function"
-    },
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 306,
-      "symbol": "KeyboardHookCallback",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 222,
-      "symbol": "MouseHookCallback",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 314,
-      "symbol": "KeyboardHookCallback",
-      "type": "function"
-    }
-  ],
-  "callback": [
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 280,
-      "symbol": "MouseHookCallback",
-      "type": "function"
-    },
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 306,
-      "symbol": "KeyboardHookCallback",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 222,
-      "symbol": "MouseHookCallback",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 314,
-      "symbol": "KeyboardHookCallback",
-      "type": "function"
-    }
-  ],
-  "keyboard": [
-    {
-      "file": "Picker/ElementPicker.cs",
-      "line": 306,
-      "symbol": "KeyboardHookCallback",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 314,
-      "symbol": "KeyboardHookCallback",
-      "type": "function"
-    }
-  ],
   "session": [
     {
       "file": "Picker/ElementPicker.cs",
-      "line": 329,
+      "line": 347,
       "symbol": "CleanupSession",
       "type": "function"
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 398,
+      "line": 426,
       "symbol": "CleanupSession",
       "type": "function"
     },
@@ -1491,8 +1295,14 @@
       "type": "function"
     },
     {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 120,
+      "symbol": "SetCatchMouse",
+      "type": "function"
+    },
+    {
       "file": "Picker/SpotPicker.cs",
-      "line": 448,
+      "line": 476,
       "symbol": "SetCrosshairCursor",
       "type": "function"
     },
@@ -1671,6 +1481,12 @@
       "type": "function"
     },
     {
+      "file": "Picker/SpotPicker.cs",
+      "line": 264,
+      "symbol": "OnLeftDown",
+      "type": "function"
+    },
+    {
       "file": "Settings/SettingsDialog.cs",
       "line": 352,
       "symbol": "OnHotkeyBoxKeyDown",
@@ -1776,7 +1592,7 @@
   "update": [
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 337,
+      "line": 365,
       "symbol": "UpdateSelectionRect",
       "type": "function"
     },
@@ -1808,19 +1624,19 @@
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 337,
+      "line": 365,
       "symbol": "UpdateSelectionRect",
       "type": "function"
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 384,
+      "line": 412,
       "symbol": "HideSelectionRect",
       "type": "function"
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 482,
+      "line": 510,
       "symbol": "CreateSelectionRect",
       "type": "function"
     },
@@ -2292,7 +2108,7 @@
     },
     {
       "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 160,
+      "line": 175,
       "symbol": "ApplyVirtualScreenBounds",
       "type": "function"
     }
@@ -2330,7 +2146,7 @@
     },
     {
       "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 160,
+      "line": 175,
       "symbol": "ApplyVirtualScreenBounds",
       "type": "function"
     },
@@ -2374,28 +2190,8 @@
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 465,
+      "line": 493,
       "symbol": "RestoreSystemCursors",
-      "type": "function"
-    }
-  ],
-  "overlay": [
-    {
-      "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 24,
-      "symbol": "OverlayWindow",
-      "type": "function"
-    },
-    {
-      "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 45,
-      "symbol": "ShowOverlay",
-      "type": "function"
-    },
-    {
-      "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 57,
-      "symbol": "HideOverlay",
       "type": "function"
     }
   ],
@@ -2425,72 +2221,10 @@
       "type": "function"
     }
   ],
-  "hide": [
-    {
-      "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 57,
-      "symbol": "HideOverlay",
-      "type": "function"
-    },
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 384,
-      "symbol": "HideSelectionRect",
-      "type": "function"
-    }
-  ],
-  "frozen": [
-    {
-      "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 67,
-      "symbol": "SetFrozenBackground",
-      "type": "function"
-    }
-  ],
-  "background": [
-    {
-      "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 67,
-      "symbol": "SetFrozenBackground",
-      "type": "function"
-    }
-  ],
-  "interactive": [
-    {
-      "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 98,
-      "symbol": "SetInteractive",
-      "type": "function"
-    }
-  ],
-  "source": [
-    {
-      "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 121,
-      "symbol": "OnSourceInitialized",
-      "type": "function"
-    }
-  ],
-  "initialized": [
-    {
-      "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 121,
-      "symbol": "OnSourceInitialized",
-      "type": "function"
-    }
-  ],
-  "loaded": [
-    {
-      "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 143,
-      "symbol": "OnLoaded",
-      "type": "function"
-    }
-  ],
   "bounds": [
     {
       "file": "Picker/OverlayWindow.xaml.cs",
-      "line": 160,
+      "line": 175,
       "symbol": "ApplyVirtualScreenBounds",
       "type": "function"
     },
@@ -2551,14 +2285,6 @@
       "type": "function"
     }
   ],
-  "inspect": [
-    {
-      "file": "Inspection/AutomationInspector.cs",
-      "line": 42,
-      "symbol": "InspectAtPoint",
-      "type": "function"
-    }
-  ],
   "point": [
     {
       "file": "Inspection/AutomationInspector.cs",
@@ -2568,7 +2294,7 @@
     },
     {
       "file": "Inspection/AutomationInspector.cs",
-      "line": 62,
+      "line": 65,
       "symbol": "WpfPoint",
       "type": "function"
     },
@@ -2576,52 +2302,6 @@
       "file": "Inspection/Cdp/ReactComponentResolver.cs",
       "line": 122,
       "symbol": "ComputeViewportPointAsync",
-      "type": "function"
-    }
-  ],
-  "extract": [
-    {
-      "file": "Inspection/AutomationInspector.cs",
-      "line": 137,
-      "symbol": "ExtractElementInfo",
-      "type": "function"
-    }
-  ],
-  "property": [
-    {
-      "file": "Inspection/AutomationInspector.cs",
-      "line": 213,
-      "symbol": "GetStringProperty",
-      "type": "function"
-    },
-    {
-      "file": "Inspection/AutomationInspector.cs",
-      "line": 226,
-      "symbol": "GetBoolProperty",
-      "type": "function"
-    }
-  ],
-  "bool": [
-    {
-      "file": "Inspection/AutomationInspector.cs",
-      "line": 226,
-      "symbol": "GetBoolProperty",
-      "type": "function"
-    }
-  ],
-  "from": [
-    {
-      "file": "Inspection/AutomationInspector.cs",
-      "line": 244,
-      "symbol": "TryGetNameFromChildren",
-      "type": "function"
-    }
-  ],
-  "children": [
-    {
-      "file": "Inspection/AutomationInspector.cs",
-      "line": 244,
-      "symbol": "TryGetNameFromChildren",
       "type": "function"
     }
   ],
@@ -2634,13 +2314,13 @@
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 52,
+      "line": 53,
       "symbol": "SpotPicker",
       "type": "class"
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 91,
+      "line": 92,
       "symbol": "SpotPicker",
       "type": "function"
     },
@@ -2651,30 +2331,22 @@
       "type": "function"
     }
   ],
-  "result": [
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 24,
-      "symbol": "SpotResult",
-      "type": "class"
-    }
-  ],
   "selection": [
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 337,
+      "line": 365,
       "symbol": "UpdateSelectionRect",
       "type": "function"
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 384,
+      "line": 412,
       "symbol": "HideSelectionRect",
       "type": "function"
     },
     {
       "file": "Picker/SpotPicker.cs",
-      "line": 482,
+      "line": 510,
       "symbol": "CreateSelectionRect",
       "type": "function"
     },
@@ -2682,38 +2354,6 @@
       "file": "Search/ResultsListView.cs",
       "line": 136,
       "symbol": "MoveSelection",
-      "type": "function"
-    }
-  ],
-  "crosshair": [
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 448,
-      "symbol": "SetCrosshairCursor",
-      "type": "function"
-    }
-  ],
-  "cursor": [
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 448,
-      "symbol": "SetCrosshairCursor",
-      "type": "function"
-    }
-  ],
-  "restore": [
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 465,
-      "symbol": "RestoreSystemCursors",
-      "type": "function"
-    }
-  ],
-  "cursors": [
-    {
-      "file": "Picker/SpotPicker.cs",
-      "line": 465,
-      "symbol": "RestoreSystemCursors",
       "type": "function"
     }
   ],
@@ -3284,6 +2924,12 @@
     }
   ],
   "move": [
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 272,
+      "symbol": "OnMove",
+      "type": "function"
+    },
     {
       "file": "Search/ResultsListView.cs",
       "line": 136,
@@ -3895,6 +3541,18 @@
       "line": 549,
       "symbol": "SystemInformation_VirtualScreenLeft",
       "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 264,
+      "symbol": "OnLeftDown",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 284,
+      "symbol": "OnLeftUp",
+      "type": "function"
     }
   ],
   "width": [
@@ -4184,6 +3842,400 @@
       "file": "Tray/TrayApplication.cs",
       "line": 1004,
       "symbol": "OnTrayIconMouseClick",
+      "type": "function"
+    }
+  ],
+  "inspect": [
+    {
+      "file": "Inspection/AutomationInspector.cs",
+      "line": 42,
+      "symbol": "InspectAtPoint",
+      "type": "function"
+    }
+  ],
+  "wpf": [
+    {
+      "file": "Inspection/AutomationInspector.cs",
+      "line": 65,
+      "symbol": "WpfPoint",
+      "type": "function"
+    },
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 119,
+      "symbol": "EnsureWpfDispatcher",
+      "type": "function"
+    },
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 168,
+      "symbol": "EnsureWpfDispatcher",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 120,
+      "symbol": "EnsureWpfDispatcher",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 171,
+      "symbol": "EnsureWpfDispatcher",
+      "type": "function"
+    }
+  ],
+  "extract": [
+    {
+      "file": "Inspection/AutomationInspector.cs",
+      "line": 151,
+      "symbol": "ExtractElementInfo",
+      "type": "function"
+    }
+  ],
+  "property": [
+    {
+      "file": "Inspection/AutomationInspector.cs",
+      "line": 227,
+      "symbol": "GetStringProperty",
+      "type": "function"
+    },
+    {
+      "file": "Inspection/AutomationInspector.cs",
+      "line": 240,
+      "symbol": "GetBoolProperty",
+      "type": "function"
+    }
+  ],
+  "bool": [
+    {
+      "file": "Inspection/AutomationInspector.cs",
+      "line": 240,
+      "symbol": "GetBoolProperty",
+      "type": "function"
+    }
+  ],
+  "from": [
+    {
+      "file": "Inspection/AutomationInspector.cs",
+      "line": 258,
+      "symbol": "TryGetNameFromChildren",
+      "type": "function"
+    }
+  ],
+  "children": [
+    {
+      "file": "Inspection/AutomationInspector.cs",
+      "line": 258,
+      "symbol": "TryGetNameFromChildren",
+      "type": "function"
+    }
+  ],
+  "picker": [
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 34,
+      "symbol": "ElementPicker",
+      "type": "class"
+    },
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 84,
+      "symbol": "ElementPicker",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 53,
+      "symbol": "SpotPicker",
+      "type": "class"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 92,
+      "symbol": "SpotPicker",
+      "type": "function"
+    }
+  ],
+  "dispatcher": [
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 119,
+      "symbol": "EnsureWpfDispatcher",
+      "type": "function"
+    },
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 168,
+      "symbol": "EnsureWpfDispatcher",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 120,
+      "symbol": "EnsureWpfDispatcher",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 171,
+      "symbol": "EnsureWpfDispatcher",
+      "type": "function"
+    }
+  ],
+  "poll": [
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 203,
+      "symbol": "OnPollTimerTick",
+      "type": "function"
+    }
+  ],
+  "timer": [
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 203,
+      "symbol": "OnPollTimerTick",
+      "type": "function"
+    }
+  ],
+  "tick": [
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 203,
+      "symbol": "OnPollTimerTick",
+      "type": "function"
+    }
+  ],
+  "install": [
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 264,
+      "symbol": "InstallHooks",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 197,
+      "symbol": "InstallHooks",
+      "type": "function"
+    }
+  ],
+  "hooks": [
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 264,
+      "symbol": "InstallHooks",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 197,
+      "symbol": "InstallHooks",
+      "type": "function"
+    }
+  ],
+  "hook": [
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 298,
+      "symbol": "MouseHookCallback",
+      "type": "function"
+    },
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 324,
+      "symbol": "KeyboardHookCallback",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 227,
+      "symbol": "MouseHookCallback",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 345,
+      "symbol": "KeyboardHookCallback",
+      "type": "function"
+    }
+  ],
+  "callback": [
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 298,
+      "symbol": "MouseHookCallback",
+      "type": "function"
+    },
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 324,
+      "symbol": "KeyboardHookCallback",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 227,
+      "symbol": "MouseHookCallback",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 345,
+      "symbol": "KeyboardHookCallback",
+      "type": "function"
+    }
+  ],
+  "keyboard": [
+    {
+      "file": "Picker/ElementPicker.cs",
+      "line": 324,
+      "symbol": "KeyboardHookCallback",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 345,
+      "symbol": "KeyboardHookCallback",
+      "type": "function"
+    }
+  ],
+  "overlay": [
+    {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 24,
+      "symbol": "OverlayWindow",
+      "type": "function"
+    },
+    {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 45,
+      "symbol": "ShowOverlay",
+      "type": "function"
+    },
+    {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 57,
+      "symbol": "HideOverlay",
+      "type": "function"
+    }
+  ],
+  "hide": [
+    {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 57,
+      "symbol": "HideOverlay",
+      "type": "function"
+    },
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 412,
+      "symbol": "HideSelectionRect",
+      "type": "function"
+    }
+  ],
+  "frozen": [
+    {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 67,
+      "symbol": "SetFrozenBackground",
+      "type": "function"
+    }
+  ],
+  "background": [
+    {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 67,
+      "symbol": "SetFrozenBackground",
+      "type": "function"
+    }
+  ],
+  "interactive": [
+    {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 98,
+      "symbol": "SetInteractive",
+      "type": "function"
+    }
+  ],
+  "catch": [
+    {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 120,
+      "symbol": "SetCatchMouse",
+      "type": "function"
+    }
+  ],
+  "source": [
+    {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 136,
+      "symbol": "OnSourceInitialized",
+      "type": "function"
+    }
+  ],
+  "initialized": [
+    {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 136,
+      "symbol": "OnSourceInitialized",
+      "type": "function"
+    }
+  ],
+  "loaded": [
+    {
+      "file": "Picker/OverlayWindow.xaml.cs",
+      "line": 158,
+      "symbol": "OnLoaded",
+      "type": "function"
+    }
+  ],
+  "result": [
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 24,
+      "symbol": "SpotResult",
+      "type": "class"
+    }
+  ],
+  "cancel": [
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 278,
+      "symbol": "Cancel",
+      "type": "function"
+    }
+  ],
+  "crosshair": [
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 476,
+      "symbol": "SetCrosshairCursor",
+      "type": "function"
+    }
+  ],
+  "cursor": [
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 476,
+      "symbol": "SetCrosshairCursor",
+      "type": "function"
+    }
+  ],
+  "restore": [
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 493,
+      "symbol": "RestoreSystemCursors",
+      "type": "function"
+    }
+  ],
+  "cursors": [
+    {
+      "file": "Picker/SpotPicker.cs",
+      "line": 493,
+      "symbol": "RestoreSystemCursors",
       "type": "function"
     }
   ]

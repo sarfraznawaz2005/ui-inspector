@@ -123,6 +123,10 @@ namespace UIInspector.Picker
                 {
                     _overlay     = new OverlayWindow();
                     _highlighter = new ElementHighlighter(_overlay.Canvas);
+                    // Over admin windows the hooks are blind, so the overlay catches the
+                    // click itself (see SetCatchMouse). TrySetResult makes a double fire harmless.
+                    _overlay.MouseLeftButtonDown  += (_, _) => _tcs?.TrySetResult(_currentElement);
+                    _overlay.MouseRightButtonDown += (_, _) => _tcs?.TrySetResult(null);
                     _overlay.ShowOverlay();
                 });
 
@@ -213,6 +217,18 @@ namespace UIInspector.Picker
 
             // Run UIA on a background thread; update highlighter on dispatcher.
             var screenPoint = new WpfPoint(cursor.X, cursor.Y);
+
+            // While over an admin window the overlay catches the mouse, which would hide
+            // that window from WindowFromPoint. Keep the result until the cursor leaves it.
+            // shortcut: a normal window on top of the admin window is not seen inside its rect; track z-order if that matters.
+            ElementInfo? current = _currentElement;
+            if (current?.IsRestricted == true)
+            {
+                if (current.BoundingRectangle.Contains(screenPoint))
+                    return;
+                _overlay?.SetCatchMouse(false);
+            }
+
             ElementInfo? info = await AutomationInspector.InspectAtPoint(screenPoint);
 
             // Store the element so the mouse hook can read it on click.
@@ -223,6 +239,8 @@ namespace UIInspector.Picker
             // on the SynchronizationContext captured at the await point, which
             // for DispatcherTimer is the Dispatcher itself).
             if (!_sessionActive) return;
+
+            _overlay?.SetCatchMouse(info?.IsRestricted == true);
 
             if (info != null && !info.BoundingRectangle.IsEmpty)
                 _highlighter?.Highlight(info.BoundingRectangle, _currentSettingsSnapshot);

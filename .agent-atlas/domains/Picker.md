@@ -2,7 +2,7 @@
 
 **Directory:** `Picker`
 **Files:** 5
-**Symbols:** 55
+**Symbols:** 60
 
 ## Files
 
@@ -30,13 +30,13 @@
 - `Dispose` (line 86)
 - `PickAsync` (line 105)
 - `EnsureWpfDispatcher` (line 119)
-- `EnsureWpfDispatcher` (line 164)
-- `OnPollTimerTick` (line 199)
-- `InstallHooks` (line 246)
-- `MouseHookCallback` (line 280)
-- `if` (line 292)
-- `KeyboardHookCallback` (line 306)
-- `CleanupSession` (line 329)
+- `EnsureWpfDispatcher` (line 168)
+- `OnPollTimerTick` (line 203)
+- `InstallHooks` (line 264)
+- `MouseHookCallback` (line 298)
+- `if` (line 310)
+- `KeyboardHookCallback` (line 324)
+- `CleanupSession` (line 347)
 
 
 ### `Picker/OverlayWindow.xaml.cs`
@@ -47,9 +47,10 @@
 - `HideOverlay` (line 57)
 - `SetFrozenBackground` (line 67)
 - `SetInteractive` (line 98)
-- `OnSourceInitialized` (line 121)
-- `OnLoaded` (line 143)
-- `ApplyVirtualScreenBounds` (line 160)
+- `SetCatchMouse` (line 120)
+- `OnSourceInitialized` (line 136)
+- `OnLoaded` (line 158)
+- `ApplyVirtualScreenBounds` (line 175)
 
 
 ### `Picker/QueryDialog.cs`
@@ -72,26 +73,30 @@
 
 **Classes:**
 - `SpotResult` (line 24)
-- `SpotPicker` (line 52)
+- `SpotPicker` (line 53)
 
 **Functions:**
-- `SpotPicker` (line 91)
-- `Dispose` (line 93)
-- `PickAsync` (line 103)
-- `EnsureWpfDispatcher` (line 119)
-- `EnsureWpfDispatcher` (line 166)
-- `InstallHooks` (line 192)
-- `MouseHookCallback` (line 222)
-- `if` (line 237)
-- `if` (line 244)
-- `if` (line 302)
-- `KeyboardHookCallback` (line 314)
-- `UpdateSelectionRect` (line 337)
-- `HideSelectionRect` (line 384)
-- `CleanupSession` (line 398)
-- `SetCrosshairCursor` (line 448)
-- `RestoreSystemCursors` (line 465)
-- `CreateSelectionRect` (line 482)
+- `SpotPicker` (line 92)
+- `Dispose` (line 94)
+- `PickAsync` (line 104)
+- `EnsureWpfDispatcher` (line 120)
+- `EnsureWpfDispatcher` (line 171)
+- `InstallHooks` (line 197)
+- `MouseHookCallback` (line 227)
+- `if` (line 240)
+- `if` (line 247)
+- `if` (line 253)
+- `OnLeftDown` (line 264)
+- `OnMove` (line 272)
+- `Cancel` (line 278)
+- `OnLeftUp` (line 284)
+- `KeyboardHookCallback` (line 345)
+- `UpdateSelectionRect` (line 365)
+- `HideSelectionRect` (line 412)
+- `CleanupSession` (line 426)
+- `SetCrosshairCursor` (line 476)
+- `RestoreSystemCursors` (line 493)
+- `CreateSelectionRect` (line 510)
 
 
 ## Change Recipe
