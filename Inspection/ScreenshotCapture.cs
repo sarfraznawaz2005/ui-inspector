@@ -231,17 +231,26 @@ namespace UIInspector.Inspection
         /// </summary>
         /// <param name="folder">The folder to clean.</param>
         /// <param name="maxAgeHours">Age threshold in hours.</param>
-        public static void CleanupOldScreenshots(string folder, int maxAgeHours)
+        /// <param name="inUsePaths">Screenshots still referenced by the session; never deleted.</param>
+        public static void CleanupOldScreenshots(
+            string folder, int maxAgeHours, IEnumerable<string> inUsePaths)
         {
             if (!Directory.Exists(folder))
                 return;
 
             DateTime cutoff = DateTime.UtcNow.AddHours(-maxAgeHours);
 
+            // Compared by file name: a path spelled differently must not cost the user an image.
+            var inUse = new HashSet<string>(
+                inUsePaths.Select(p => Path.GetFileName(p)), StringComparer.OrdinalIgnoreCase);
+
             try
             {
                 foreach (string file in Directory.EnumerateFiles(folder, "elem-*.png"))
                 {
+                    if (inUse.Contains(Path.GetFileName(file)))
+                        continue;
+
                     try
                     {
                         DateTime lastWrite = File.GetLastWriteTimeUtc(file);

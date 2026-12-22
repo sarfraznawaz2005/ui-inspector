@@ -76,14 +76,15 @@ The app runs as a WinForms `ApplicationContext` — its lifetime is tied to the 
 ### Settings & Data Paths
 
 - Settings: `%APPDATA%\UIInspector\settings.json` (atomic write: temp file + rename)
+- Session: `%APPDATA%\UIInspector\session.json` (same atomic write; rewritten on every mutation, restored at startup)
 - Favorites: `%APPDATA%\UIInspector\favorites.json` (same atomic write; rewritten on every mutation)
-- Screenshots: configurable, default `%TEMP%\ui-inspector` (auto-cleaned after 24h)
+- Screenshots: configurable, default `%TEMP%\ui-inspector` (auto-cleaned after 24h, except files the session still references)
 - Favorite screenshots: `<screenshot folder>\favorites\` — a subfolder because `CleanupOldScreenshots` is non-recursive, so favorites are never aged out
 - Error log: `%APPDATA%\UIInspector\error.log` (truncated at 1 MB)
 
 ### Favorites
 
-`FavoritesStore` (in `Session/`) is a second, persisted element list that is **disjoint** from `InspectionSession` — favoriting an element moves it out of the session and into the store. That disjointness is the whole design: "Clear All must not delete favorites" needs no special-casing because a favorite simply is not in the session any more. The same holds for the `AutoClearBeforeCopy` path.
+`FavoritesStore` (in `Session/`) is a second persisted element list that is **disjoint** from `InspectionSession` — favoriting an element moves it out of the session and into the store. That disjointness is the whole design: "Clear All must not delete favorites" needs no special-casing because a favorite simply is not in the session any more. The same holds for the `AutoClearBeforeCopy` path.
 
 Consequences worth knowing before touching this code:
 

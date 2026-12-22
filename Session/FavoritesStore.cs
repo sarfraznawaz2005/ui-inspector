@@ -13,9 +13,9 @@ namespace UIInspector.Session
     /// them to <c>%APPDATA%\UIInspector\favorites.json</c>.
     ///
     /// Favorites are deliberately kept outside <see cref="InspectionSession"/>: the
-    /// session is the volatile "what I just picked" list that Clear All (and the
+    /// session is the working "what I just picked" list that Clear All (and the
     /// auto-clear-before-copy setting) wipes, whereas a favorite is a long-lived
-    /// bookmark that survives both of those and an application restart. Because the
+    /// bookmark that survives both of those. Because the
     /// two lists are disjoint, "Clear All must not delete favorites" needs no special
     /// casing anywhere — a favorited element simply is not in the session any more.
     ///
@@ -42,7 +42,8 @@ namespace UIInspector.Session
         private static readonly string StoreFilePath =
             Path.Combine(StoreDirectory, "favorites.json");
 
-        private static readonly JsonSerializerOptions SerializerOptions = new()
+        // Shared with InspectionSession, which persists the same element type.
+        internal static readonly JsonSerializerOptions SerializerOptions = new()
         {
             WriteIndented = true,
             // Be lenient when reading so a file written by a future version does

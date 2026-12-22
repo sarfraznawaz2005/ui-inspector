@@ -78,12 +78,10 @@ namespace UIInspector.Tray
             using (var stream = asm.GetManifestResourceStream("logo.ico"))
                 _baseIcon = new Icon(stream!);
 
-            // Create session and subscribe to changes so the menu stays current.
-            _session = new InspectionSession();
+            // Restore the session and subscribe to changes so the menu stays current.
+            _session = InspectionSession.Load();
             _session.SessionChanged += OnSessionChanged;
 
-            // Favorites are restored from disk — unlike the session, they are
-            // expected to still be there after a restart.
             _favorites = FavoritesStore.Load();
             _favorites.FavoritesChanged += OnSessionChanged;
 
@@ -114,7 +112,8 @@ namespace UIInspector.Tray
             _hotkeyManager.Register(3, _settings.SpotHotkey);
             _hotkeyManager.HotkeyPressed += OnHotkeyPressed;
 
-            RefreshTooltip();
+            // Show the badge and tooltip for any restored elements.
+            UpdateElementCount(_session.Count);
         }
 
         // =====================================================================
@@ -681,7 +680,7 @@ namespace UIInspector.Tray
 
         /// <summary>
         /// Promotes a captured element into the persisted favorites list, so that it
-        /// survives "Clear All", the auto-clear-before-copy setting, and a restart.
+        /// survives "Clear All" and the auto-clear-before-copy setting.
         /// </summary>
         private void OnFavoriteClicked(int index)
         {
@@ -960,7 +959,8 @@ namespace UIInspector.Tray
             {
                 ScreenshotCapture.CleanupOldScreenshots(
                     _settings.ScreenshotFolder,
-                    _settings.CleanAfterHours);
+                    _settings.CleanAfterHours,
+                    _session.Elements.Select(e => e.ScreenshotPath));
             }
             catch (Exception ex)
             {

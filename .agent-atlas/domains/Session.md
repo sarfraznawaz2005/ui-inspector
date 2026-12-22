@@ -2,7 +2,7 @@
 
 **Directory:** `Session`
 **Files:** 5
-**Symbols:** 26
+**Symbols:** 29
 
 ## Files
 
@@ -29,30 +29,33 @@
 
 **Classes:**
 - `FavoritesStore` (line 24)
-- `FavoritesFile` (line 267)
+- `FavoritesFile` (line 268)
 
 **Functions:**
-- `RectJsonConverter` (line 53)
-- `JsonStringEnumConverter` (line 56)
-- `Load` (line 91)
-- `Add` (line 146)
-- `Remove` (line 160)
-- `UpdateQuery` (line 182)
-- `Clear` (line 202)
-- `Find` (line 219)
-- `Save` (line 232)
+- `RectJsonConverter` (line 54)
+- `JsonStringEnumConverter` (line 57)
+- `Load` (line 92)
+- `Add` (line 147)
+- `Remove` (line 161)
+- `UpdateQuery` (line 183)
+- `Clear` (line 203)
+- `Find` (line 220)
+- `Save` (line 233)
 
 
 ### `Session/InspectionSession.cs`
 
 **Classes:**
-- `InspectionSession` (line 16)
+- `InspectionSession` (line 19)
+- `SessionFile` (line 220)
 
 **Functions:**
-- `Add` (line 53)
-- `Remove` (line 70)
-- `UpdateQuery` (line 95)
-- `Clear` (line 120)
+- `Load` (line 67)
+- `Add` (line 107)
+- `Remove` (line 125)
+- `UpdateQuery` (line 151)
+- `Clear` (line 177)
+- `Save` (line 201)
 
 
 ### `Session/RectJsonConverter.cs`

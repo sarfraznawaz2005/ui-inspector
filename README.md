@@ -108,7 +108,7 @@ Settings
 Exit
 ```
 
-Each captured element has a submenu with options to copy its markdown, edit the query annotation, view the screenshot, or remove it from the session.
+Each captured element has a submenu with options to copy its markdown, edit the query annotation, view the screenshot, or remove it from the session. Captured elements and their screenshots are restored when you restart the app.
 
 ## Settings
 
@@ -122,7 +122,7 @@ Right-click the tray icon and select **Settings**, or edit `%APPDATA%\UIInspecto
 | AutoCopy | `true` | Auto-copy each element on capture |
 | AutoClearBeforeCopy | `false` | Clear session after auto-copy (screenshots kept on disk) |
 | ScreenshotFolder | `%TEMP%\ui-inspector` | Where screenshots are saved |
-| AutoCleanScreenshots | `true` | Delete old screenshots on startup |
+| AutoCleanScreenshots | `true` | Delete old screenshots on startup (screenshots of listed elements are kept) |
 | CleanAfterHours | `24` | Age threshold for screenshot cleanup (1–168 hours) |
 | StartWithWindows | `false` | Launch on login (writes to `HKCU\...\Run`) |
 | HighlightColor | `#4488FF` | Highlight rectangle color |

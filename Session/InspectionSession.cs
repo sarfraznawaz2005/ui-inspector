@@ -1,16 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
+using System.Text.Json;
 using UIInspector.Inspection;
 
 namespace UIInspector.Session
 {
     /// <summary>
-    /// Holds the list of <see cref="CapturedElement"/> objects accumulated during
-    /// a single application run and exposes mutating operations that keep the list
-    /// consistent (index assignment, screenshot cleanup).
+    /// Holds the list of <see cref="CapturedElement"/> objects accumulated since
+    /// the last clear and exposes mutating operations that keep the list
+    /// consistent (index assignment, screenshot cleanup). The list is persisted to
+    /// <c>%APPDATA%\UIInspector\session.json</c>, so it survives a restart.
     ///
-    /// Every mutating operation fires <see cref="SessionChanged"/> so that
+    /// Every mutating operation writes the file and fires <see cref="SessionChanged"/> so that
     /// subscribers (e.g. the tray application) can refresh their state.
     /// </summary>
     public class InspectionSession
@@ -21,6 +24,16 @@ namespace UIInspector.Session
 
         /// <summary>Raised after any mutation to the session (add, remove, update, clear).</summary>
         public event Action? SessionChanged;
+
+        // =====================================================================
+        // Paths
+        // =====================================================================
+
+        private static readonly string StoreFilePath =
+            Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "UIInspector",
+                "session.json");
 
         // =====================================================================
         // Private state
@@ -43,6 +56,47 @@ namespace UIInspector.Session
         public int Count => _elements.Count;
 
         // =====================================================================
+        // Loading
+        // =====================================================================
+
+        /// <summary>
+        /// Restores the session left by the previous run. Returns an empty session when
+        /// the file is missing or corrupt — a bad file must never stop the application
+        /// from starting.
+        /// </summary>
+        public static InspectionSession Load()
+        {
+            var session = new InspectionSession();
+
+            if (!File.Exists(StoreFilePath))
+                return session;
+
+            try
+            {
+                SessionFile? file = JsonSerializer.Deserialize<SessionFile>(
+                    File.ReadAllText(StoreFilePath), FavoritesStore.SerializerOptions);
+
+                if (file?.Elements is not null)
+                {
+                    session._elements.AddRange(file.Elements);
+
+                    // Never hand out an index that is already in use.
+                    session._nextIndex = Math.Max(file.NextIndex, 1);
+                    foreach (CapturedElement element in session._elements)
+                        session._nextIndex = Math.Max(session._nextIndex, element.Index + 1);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[InspectionSession] Could not read session, starting empty: {ex.Message}");
+                session._elements.Clear();
+                session._nextIndex = 1;
+            }
+
+            return session;
+        }
+
+        // =====================================================================
         // Mutating operations
         // =====================================================================
 
@@ -54,6 +108,7 @@ namespace UIInspector.Session
         {
             element.Index = _nextIndex++;
             _elements.Add(element);
+            Save();
             SessionChanged?.Invoke();
         }
 
@@ -78,6 +133,7 @@ namespace UIInspector.Session
                     ScreenshotCapture.TryDelete(element.ScreenshotPath);
 
                 _elements.RemoveAt(listIndex);
+                Save();
             }
             else
             {
@@ -98,6 +154,7 @@ namespace UIInspector.Session
             if (element != null)
             {
                 element.Query = newQuery ?? string.Empty;
+                Save();
             }
             else
             {
@@ -128,7 +185,42 @@ namespace UIInspector.Session
             _elements.Clear();
             _nextIndex = 1;
 
+            Save();
             SessionChanged?.Invoke();
+        }
+
+        // =====================================================================
+        // Private helpers
+        // =====================================================================
+
+        /// <summary>
+        /// Writes the session to disk atomically (temp file + rename). Saved on every
+        /// mutation rather than on exit, so a crash or a Windows shutdown loses nothing.
+        /// Failures are logged, not thrown.
+        /// </summary>
+        private void Save()
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(StoreFilePath)!);
+
+                var file = new SessionFile { NextIndex = _nextIndex, Elements = _elements };
+                string tempPath = StoreFilePath + ".tmp";
+
+                File.WriteAllText(tempPath, JsonSerializer.Serialize(file, FavoritesStore.SerializerOptions));
+                File.Move(tempPath, StoreFilePath, overwrite: true);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[InspectionSession] Failed to save session: {ex.Message}");
+            }
+        }
+
+        /// <summary>The JSON document root.</summary>
+        private sealed class SessionFile
+        {
+            public int NextIndex { get; set; } = 1;
+            public List<CapturedElement> Elements { get; set; } = new();
         }
     }
 }
