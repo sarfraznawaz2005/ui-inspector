@@ -362,7 +362,7 @@
     },
     {
       "file": "Tray/TrayMenuBuilder.cs",
-      "line": 270,
+      "line": 272,
       "symbol": "BuildElementMenuItem",
       "type": "function"
     }
@@ -532,7 +532,7 @@
     },
     {
       "file": "Tray/TrayMenuBuilder.cs",
-      "line": 368,
+      "line": 382,
       "symbol": "TruncateName",
       "type": "function"
     }
@@ -752,7 +752,7 @@
     },
     {
       "file": "Tray/TrayMenuBuilder.cs",
-      "line": 270,
+      "line": 272,
       "symbol": "BuildElementMenuItem",
       "type": "function"
     }
@@ -1004,13 +1004,13 @@
     },
     {
       "file": "Tray/TrayMenuBuilder.cs",
-      "line": 368,
+      "line": 382,
       "symbol": "TruncateName",
       "type": "function"
     },
     {
       "file": "Tray/TrayMenuBuilder.cs",
-      "line": 383,
+      "line": 397,
       "symbol": "TruncateQuery",
       "type": "function"
     }
@@ -1382,7 +1382,7 @@
     },
     {
       "file": "Tray/TrayMenuBuilder.cs",
-      "line": 383,
+      "line": 397,
       "symbol": "TruncateQuery",
       "type": "function"
     }
@@ -1884,7 +1884,7 @@
     },
     {
       "file": "Tray/TrayMenuBuilder.cs",
-      "line": 359,
+      "line": 373,
       "symbol": "OnExitClicked",
       "type": "function"
     }
@@ -3276,7 +3276,7 @@
     },
     {
       "file": "Tray/TrayMenuBuilder.cs",
-      "line": 270,
+      "line": 272,
       "symbol": "BuildElementMenuItem",
       "type": "function"
     },
@@ -3285,28 +3285,6 @@
       "line": 17,
       "symbol": "TrayMenuCallbacks",
       "type": "class"
-    }
-  ],
-  "item": [
-    {
-      "file": "Tray/TrayMenuBuilder.cs",
-      "line": 218,
-      "symbol": "BuildFavoritesMenuItem",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayMenuBuilder.cs",
-      "line": 270,
-      "symbol": "BuildElementMenuItem",
-      "type": "function"
-    }
-  ],
-  "exit": [
-    {
-      "file": "Tray/TrayMenuBuilder.cs",
-      "line": 359,
-      "symbol": "OnExitClicked",
-      "type": "function"
     }
   ],
   "callbacks": [
@@ -4260,6 +4238,28 @@
       "file": "Tray/TrayApplication.cs",
       "line": 1004,
       "symbol": "OnTrayIconMouseClick",
+      "type": "function"
+    }
+  ],
+  "item": [
+    {
+      "file": "Tray/TrayMenuBuilder.cs",
+      "line": 218,
+      "symbol": "BuildFavoritesMenuItem",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayMenuBuilder.cs",
+      "line": 272,
+      "symbol": "BuildElementMenuItem",
+      "type": "function"
+    }
+  ],
+  "exit": [
+    {
+      "file": "Tray/TrayMenuBuilder.cs",
+      "line": 373,
+      "symbol": "OnExitClicked",
       "type": "function"
     }
   ]

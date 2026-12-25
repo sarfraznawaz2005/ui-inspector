@@ -23,7 +23,7 @@
   "conventions": ".agent-atlas/conventions.json",
   "constraints": ".agent-atlas/constraints.md",
   "architecture_pattern": "Flat / Unstructured",
-  "last_generated": "2026-12-22T22:41:45.225Z",
+  "last_generated": "2026-12-25T08:04:47.303Z",
   "usage_hints": {
     "concepts_index": "Do NOT read concepts.json in full. Use grep/search to look up specific keywords from your task (e.g. grep \"login\" .agent-atlas/concepts.json). Each keyword maps to exact file:line locations.",
     "workflow": [

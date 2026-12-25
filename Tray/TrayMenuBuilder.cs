@@ -132,7 +132,7 @@ namespace UIInspector.Tray
             {
                 // List every captured element with a management submenu.
                 foreach (CapturedElement element in session!.Elements)
-                    menu.Items.Add(BuildElementMenuItem(element, isFavorite: false, callbacks));
+                    menu.Items.Add(BuildElementMenuItem(element, isFavorite: false, callbacks, menu));
             }
 
             // -----------------------------------------------------------------
@@ -141,7 +141,7 @@ namespace UIInspector.Tray
             if (hasFavorites)
             {
                 menu.Items.Add(new ToolStripSeparator());
-                menu.Items.Add(BuildFavoritesMenuItem(favorites!, callbacks));
+                menu.Items.Add(BuildFavoritesMenuItem(favorites!, callbacks, menu));
             }
 
             // -----------------------------------------------------------------
@@ -217,7 +217,8 @@ namespace UIInspector.Tray
         /// </summary>
         private static ToolStripMenuItem BuildFavoritesMenuItem(
             FavoritesStore    favorites,
-            TrayMenuCallbacks callbacks)
+            TrayMenuCallbacks callbacks,
+            ContextMenuStrip  menu)
         {
             var topItem = new ToolStripMenuItem($"Favorites ({favorites.Count})");
 
@@ -250,7 +251,7 @@ namespace UIInspector.Tray
             // The favorites themselves
             // ------------------------------------------------------------------
             foreach (CapturedElement element in favorites.Favorites)
-                topItem.DropDownItems.Add(BuildElementMenuItem(element, isFavorite: true, callbacks));
+                topItem.DropDownItems.Add(BuildElementMenuItem(element, isFavorite: true, callbacks, menu));
 
             return topItem;
         }
@@ -261,7 +262,8 @@ namespace UIInspector.Tray
 
         /// <summary>
         /// Builds a <see cref="ToolStripMenuItem"/> for a single element, with a
-        /// drop-down submenu for management actions.
+        /// drop-down submenu for management actions. Clicking the entry itself opens
+        /// its screenshot and the edit dialog together.
         ///
         /// Shared by both lists. <paramref name="isFavorite"/> selects the favorites
         /// callbacks (which key off the separate favorites index space), drops the
@@ -270,7 +272,8 @@ namespace UIInspector.Tray
         private static ToolStripMenuItem BuildElementMenuItem(
             CapturedElement   element,
             bool              isFavorite,
-            TrayMenuCallbacks callbacks)
+            TrayMenuCallbacks callbacks,
+            ContextMenuStrip  menu)
         {
             // Top-level text: "[1] Button "Submit Order"", starred for favorites.
             string displayName = TruncateName(element.Name);
@@ -327,6 +330,17 @@ namespace UIInspector.Tray
             if (hasShot)
                 viewItem.Click += (_, _) => onView?.Invoke(capturedIndex);
             topItem.DropDownItems.Add(viewItem);
+
+            // Clicking the entry itself: screenshot plus edit dialog.
+            topItem.Click += (_, _) =>
+            {
+                // WinForms keeps the menu open when the clicked item has a submenu.
+                menu.Close();
+
+                if (hasShot)
+                    onView?.Invoke(capturedIndex);
+                onEdit?.Invoke(capturedIndex);
+            };
 
             // ------------------------------------------------------------------
             // "★ Favorite" — captured elements only; an entry already in the

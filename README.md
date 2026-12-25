@@ -108,7 +108,7 @@ Settings
 Exit
 ```
 
-Each captured element has a submenu with options to copy its markdown, edit the query annotation, view the screenshot, or remove it from the session. Captured elements and their screenshots are restored when you restart the app.
+Click an element to open its screenshot in your default image viewer together with its edit dialog. Each captured element also has a submenu with options to copy its markdown, edit the query annotation, view the screenshot, or remove it from the session. Captured elements and their screenshots are restored when you restart the app.
 
 ## Settings
 

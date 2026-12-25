@@ -62,10 +62,10 @@
 **Functions:**
 - `Build` (line 47)
 - `BuildFavoritesMenuItem` (line 218)
-- `BuildElementMenuItem` (line 270)
-- `OnExitClicked` (line 359)
-- `TruncateName` (line 368)
-- `TruncateQuery` (line 383)
+- `BuildElementMenuItem` (line 272)
+- `OnExitClicked` (line 373)
+- `TruncateName` (line 382)
+- `TruncateQuery` (line 397)
 
 
 ### `Tray/TrayMenuCallbacks.cs`
