@@ -76,6 +76,9 @@ namespace UIInspector.Interop
         public const uint MOD_SHIFT   = 0x0004;
         public const uint MOD_WIN     = 0x0008;
 
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        public static extern short GetKeyState(int nVirtKey);
+
         // =====================================================================
         // Constants — Window messages
         // =====================================================================

@@ -54,7 +54,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 489,
+      "line": 492,
       "symbol": "ShowError",
       "type": "function"
     }
@@ -238,7 +238,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 494,
+      "line": 497,
       "symbol": "TryParseHexColor",
       "type": "function"
     }
@@ -270,13 +270,13 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 494,
+      "line": 497,
       "symbol": "TryParseHexColor",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 513,
+      "line": 516,
       "symbol": "ParseColorSafe",
       "type": "function"
     }
@@ -462,7 +462,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 516,
+      "line": 519,
       "symbol": "GetContrastColor",
       "type": "function"
     },
@@ -816,25 +816,25 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 400,
+      "line": 403,
       "symbol": "OnColorButtonClicked",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 494,
+      "line": 497,
       "symbol": "TryParseHexColor",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 513,
+      "line": 516,
       "symbol": "ParseColorSafe",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 516,
+      "line": 519,
       "symbol": "GetContrastColor",
       "type": "function"
     }
@@ -1282,7 +1282,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 489,
+      "line": 492,
       "symbol": "ShowError",
       "type": "function"
     }
@@ -1422,13 +1422,13 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 387,
+      "line": 390,
       "symbol": "OnAutoCopyChanged",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 392,
+      "line": 395,
       "symbol": "OnAutoCleanChanged",
       "type": "function"
     },
@@ -1520,7 +1520,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 522,
+      "line": 525,
       "symbol": "LoadAppIcon",
       "type": "function"
     },
@@ -1546,7 +1546,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 522,
+      "line": 525,
       "symbol": "LoadAppIcon",
       "type": "function"
     }
@@ -1566,7 +1566,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 522,
+      "line": 525,
       "symbol": "LoadAppIcon",
       "type": "function"
     },
@@ -1709,20 +1709,6 @@
       "type": "function"
     }
   ],
-  "make": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 333,
-      "symbol": "MakeFieldLabel",
-      "type": "function"
-    },
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 340,
-      "symbol": "MakeHLine",
-      "type": "function"
-    }
-  ],
   "field": [
     {
       "file": "Search/ElementSearch.cs",
@@ -1737,46 +1723,22 @@
       "type": "function"
     }
   ],
-  "label": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 333,
-      "symbol": "MakeFieldLabel",
-      "type": "function"
-    }
-  ],
-  "line": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 340,
-      "symbol": "MakeHLine",
-      "type": "function"
-    }
-  ],
-  "browse": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 375,
-      "symbol": "OnBrowseClicked",
-      "type": "function"
-    }
-  ],
   "clicked": [
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 375,
+      "line": 378,
       "symbol": "OnBrowseClicked",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 400,
+      "line": 403,
       "symbol": "OnColorButtonClicked",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 425,
+      "line": 428,
       "symbol": "OnSaveClicked",
       "type": "function"
     },
@@ -1898,7 +1860,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 387,
+      "line": 390,
       "symbol": "OnAutoCopyChanged",
       "type": "function"
     },
@@ -1942,19 +1904,19 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 387,
+      "line": 390,
       "symbol": "OnAutoCopyChanged",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 392,
+      "line": 395,
       "symbol": "OnAutoCleanChanged",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 416,
+      "line": 419,
       "symbol": "OnOpacityChanged",
       "type": "function"
     },
@@ -1962,36 +1924,6 @@
       "file": "Tray/TrayApplication.cs",
       "line": 856,
       "symbol": "OnSessionChanged",
-      "type": "function"
-    }
-  ],
-  "clean": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 392,
-      "symbol": "OnAutoCleanChanged",
-      "type": "function"
-    }
-  ],
-  "button": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 400,
-      "symbol": "OnColorButtonClicked",
-      "type": "function"
-    }
-  ],
-  "opacity": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 416,
-      "symbol": "OnOpacityChanged",
-      "type": "function"
-    },
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 492,
-      "symbol": "FormatOpacity",
       "type": "function"
     }
   ],
@@ -2016,7 +1948,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 425,
+      "line": 428,
       "symbol": "OnSaveClicked",
       "type": "function"
     },
@@ -2042,32 +1974,8 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 492,
+      "line": 495,
       "symbol": "FormatOpacity",
-      "type": "function"
-    }
-  ],
-  "hex": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 494,
-      "symbol": "TryParseHexColor",
-      "type": "function"
-    }
-  ],
-  "safe": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 513,
-      "symbol": "ParseColorSafe",
-      "type": "function"
-    }
-  ],
-  "contrast": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 516,
-      "symbol": "GetContrastColor",
       "type": "function"
     }
   ],
@@ -4260,6 +4168,98 @@
       "file": "Tray/TrayMenuBuilder.cs",
       "line": 373,
       "symbol": "OnExitClicked",
+      "type": "function"
+    }
+  ],
+  "make": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 333,
+      "symbol": "MakeFieldLabel",
+      "type": "function"
+    },
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 340,
+      "symbol": "MakeHLine",
+      "type": "function"
+    }
+  ],
+  "label": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 333,
+      "symbol": "MakeFieldLabel",
+      "type": "function"
+    }
+  ],
+  "line": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 340,
+      "symbol": "MakeHLine",
+      "type": "function"
+    }
+  ],
+  "browse": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 378,
+      "symbol": "OnBrowseClicked",
+      "type": "function"
+    }
+  ],
+  "clean": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 395,
+      "symbol": "OnAutoCleanChanged",
+      "type": "function"
+    }
+  ],
+  "button": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 403,
+      "symbol": "OnColorButtonClicked",
+      "type": "function"
+    }
+  ],
+  "opacity": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 419,
+      "symbol": "OnOpacityChanged",
+      "type": "function"
+    },
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 495,
+      "symbol": "FormatOpacity",
+      "type": "function"
+    }
+  ],
+  "hex": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 497,
+      "symbol": "TryParseHexColor",
+      "type": "function"
+    }
+  ],
+  "safe": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 516,
+      "symbol": "ParseColorSafe",
+      "type": "function"
+    }
+  ],
+  "contrast": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 519,
+      "symbol": "GetContrastColor",
       "type": "function"
     }
   ]

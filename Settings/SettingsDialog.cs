@@ -364,6 +364,9 @@ namespace UIInspector.Settings
             if (e.Control) parts.Add("Ctrl");
             if (e.Shift)   parts.Add("Shift");
             if (e.Alt)     parts.Add("Alt");
+            // KeyEventArgs has no Win flag, so ask the keyboard state (VK_LWIN / VK_RWIN).
+            if (Interop.NativeMethods.GetKeyState(0x5B) < 0 || Interop.NativeMethods.GetKeyState(0x5C) < 0)
+                parts.Add("Win");
             parts.Add(key.ToString());
             box.Text = string.Join("+", parts);
         }
