@@ -124,6 +124,7 @@ Right-click the tray icon and select **Settings**, or edit `%APPDATA%\UIInspecto
 | ScreenshotFolder | `%TEMP%\ui-inspector` | Where screenshots are saved |
 | AutoCleanScreenshots | `true` | Delete old screenshots on startup (screenshots of listed elements are kept) |
 | CleanAfterHours | `24` | Age threshold for screenshot cleanup (1–168 hours) |
+| DeleteScreenshotsOnClear | `true` | Remove / Clear All on captured elements also delete the screenshot files (favorites always delete theirs) |
 | StartWithWindows | `false` | Launch on login (writes to `HKCU\...\Run`) |
 | HighlightColor | `#4488FF` | Highlight rectangle color |
 | HighlightOpacity | `0.3` | Highlight fill opacity (0.1–0.8) |

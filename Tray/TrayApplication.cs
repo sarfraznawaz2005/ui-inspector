@@ -232,6 +232,7 @@ namespace UIInspector.Tray
             destination.ScreenshotFolder     = source.ScreenshotFolder;
             destination.AutoCleanScreenshots = source.AutoCleanScreenshots;
             destination.CleanAfterHours      = source.CleanAfterHours;
+            destination.DeleteScreenshotsOnClear = source.DeleteScreenshotsOnClear;
             destination.StartWithWindows     = source.StartWithWindows;
             destination.HighlightColor       = source.HighlightColor;
             destination.HighlightOpacity     = source.HighlightOpacity;
@@ -675,7 +676,7 @@ namespace UIInspector.Tray
 
         private void OnRemoveClicked(int index)
         {
-            _session.Remove(index);
+            _session.Remove(index, deleteScreenshot: _settings.DeleteScreenshotsOnClear);
         }
 
         /// <summary>
@@ -803,7 +804,7 @@ namespace UIInspector.Tray
 
         private void OnClearAllClicked(object? sender, EventArgs e)
         {
-            _session.Clear();
+            _session.Clear(deleteScreenshots: _settings.DeleteScreenshotsOnClear);
         }
 
         private void OnCopyAllClicked(object? sender, EventArgs e)

@@ -28,6 +28,7 @@ namespace UIInspector.Settings
         private readonly Button        _browseButton;
         private readonly CheckBox      _autoCopyCheck;
         private readonly CheckBox      _autoClearCheck;
+        private readonly CheckBox      _deleteShotsOnClearCheck;
         private readonly Button        _saveButton;
         private readonly Button        _cancelButton;
         private Color                  _selectedColor;
@@ -220,6 +221,16 @@ namespace UIInspector.Settings
                 Anchor    = AnchorStyles.Top | AnchorStyles.Right,
             };
             Controls.Add(_cleanAfterLabel);
+            y += 24 + 4;
+
+            _deleteShotsOnClearCheck = new CheckBox
+            {
+                Text     = "Delete screenshots on Remove / Clear All",
+                Checked  = currentSettings.DeleteScreenshotsOnClear,
+                AutoSize = true,
+                Location = new Point(pad, y),
+            };
+            Controls.Add(_deleteShotsOnClearCheck);
             y += 24 + 8;
 
             // ── Separator ──
@@ -472,6 +483,7 @@ namespace UIInspector.Settings
                 ScreenshotFolder     = _folderBox.Text.Trim(),
                 AutoCleanScreenshots = _autoCleanCheck.Checked,
                 CleanAfterHours      = (int)_cleanAfterSpinner.Value,
+                DeleteScreenshotsOnClear = _deleteShotsOnClearCheck.Checked,
                 StartWithWindows     = _startWithWindowsCheck.Checked,
                 HighlightColor       = colorHex,
                 HighlightOpacity     = _opacityTrack.Value / 100.0,

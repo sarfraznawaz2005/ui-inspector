@@ -54,7 +54,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 492,
+      "line": 504,
       "symbol": "ShowError",
       "type": "function"
     }
@@ -94,13 +94,13 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 352,
+      "line": 363,
       "symbol": "OnHotkeyBoxKeyDown",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 833,
+      "line": 834,
       "symbol": "OnHotkeyPressed",
       "type": "function"
     }
@@ -150,25 +150,25 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 745,
+      "line": 746,
       "symbol": "OnCopyAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 758,
+      "line": 759,
       "symbol": "OnClearAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 804,
+      "line": 805,
       "symbol": "OnClearAllClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 809,
+      "line": 810,
       "symbol": "OnCopyAllClicked",
       "type": "function"
     }
@@ -200,7 +200,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 990,
+      "line": 991,
       "symbol": "DisposeCurrentMenu",
       "type": "function"
     }
@@ -238,7 +238,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 497,
+      "line": 509,
       "symbol": "TryParseHexColor",
       "type": "function"
     }
@@ -270,13 +270,13 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 497,
+      "line": 509,
       "symbol": "TryParseHexColor",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 516,
+      "line": 528,
       "symbol": "ParseColorSafe",
       "type": "function"
     }
@@ -344,19 +344,19 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 252,
+      "line": 253,
       "symbol": "OnPickElementClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 871,
+      "line": 872,
       "symbol": "FindElement",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 939,
+      "line": 940,
       "symbol": "BuildElementDescription",
       "type": "function"
     },
@@ -462,7 +462,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 519,
+      "line": 531,
       "symbol": "GetContrastColor",
       "type": "function"
     },
@@ -586,13 +586,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 758,
+      "line": 759,
       "symbol": "OnClearAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 804,
+      "line": 805,
       "symbol": "OnClearAllClicked",
       "type": "function"
     }
@@ -678,7 +678,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 956,
+      "line": 957,
       "symbol": "RunScreenshotCleanup",
       "type": "function"
     }
@@ -734,7 +734,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 939,
+      "line": 940,
       "symbol": "BuildElementDescription",
       "type": "function"
     },
@@ -816,25 +816,25 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 403,
+      "line": 414,
       "symbol": "OnColorButtonClicked",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 497,
+      "line": 509,
       "symbol": "TryParseHexColor",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 516,
+      "line": 528,
       "symbol": "ParseColorSafe",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 519,
+      "line": 531,
       "symbol": "GetContrastColor",
       "type": "function"
     }
@@ -998,7 +998,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 953,
+      "line": 954,
       "symbol": "Truncate",
       "type": "function"
     },
@@ -1142,13 +1142,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 252,
+      "line": 253,
       "symbol": "OnPickElementClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 447,
+      "line": 448,
       "symbol": "OnPickSpotClicked",
       "type": "function"
     }
@@ -1236,7 +1236,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 1004,
+      "line": 1005,
       "symbol": "OnTrayIconMouseClick",
       "type": "function"
     }
@@ -1268,7 +1268,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 856,
+      "line": 857,
       "symbol": "OnSessionChanged",
       "type": "function"
     }
@@ -1282,7 +1282,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 492,
+      "line": 504,
       "symbol": "ShowError",
       "type": "function"
     }
@@ -1364,19 +1364,19 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 657,
+      "line": 658,
       "symbol": "OnEditQueryClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 726,
+      "line": 727,
       "symbol": "OnEditFavoriteQueryClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 885,
+      "line": 886,
       "symbol": "PromptForQuery",
       "type": "function"
     },
@@ -1408,7 +1408,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 35,
+      "line": 36,
       "symbol": "SettingsDialog",
       "type": "function"
     }
@@ -1422,13 +1422,13 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 390,
+      "line": 401,
       "symbol": "OnAutoCopyChanged",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 395,
+      "line": 406,
       "symbol": "OnAutoCleanChanged",
       "type": "function"
     },
@@ -1460,7 +1460,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 352,
+      "line": 363,
       "symbol": "OnHotkeyBoxKeyDown",
       "type": "function"
     }
@@ -1474,7 +1474,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 352,
+      "line": 363,
       "symbol": "OnHotkeyBoxKeyDown",
       "type": "function"
     }
@@ -1494,7 +1494,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 352,
+      "line": 363,
       "symbol": "OnHotkeyBoxKeyDown",
       "type": "function"
     }
@@ -1520,7 +1520,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 525,
+      "line": 537,
       "symbol": "LoadAppIcon",
       "type": "function"
     },
@@ -1546,7 +1546,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 525,
+      "line": 537,
       "symbol": "LoadAppIcon",
       "type": "function"
     }
@@ -1566,7 +1566,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 525,
+      "line": 537,
       "symbol": "LoadAppIcon",
       "type": "function"
     },
@@ -1596,7 +1596,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 1004,
+      "line": 1005,
       "symbol": "OnTrayIconMouseClick",
       "type": "function"
     }
@@ -1677,38 +1677,6 @@
       "type": "function"
     }
   ],
-  "settings": [
-    {
-      "file": "Settings/AppSettings.cs",
-      "line": 10,
-      "symbol": "AppSettings",
-      "type": "class"
-    },
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 14,
-      "symbol": "SettingsDialog",
-      "type": "class"
-    },
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 35,
-      "symbol": "SettingsDialog",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 199,
-      "symbol": "OnSettingsClicked",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayApplication.cs",
-      "line": 225,
-      "symbol": "CopySettings",
-      "type": "function"
-    }
-  ],
   "field": [
     {
       "file": "Search/ElementSearch.cs",
@@ -1718,7 +1686,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 333,
+      "line": 344,
       "symbol": "MakeFieldLabel",
       "type": "function"
     }
@@ -1726,19 +1694,19 @@
   "clicked": [
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 378,
+      "line": 389,
       "symbol": "OnBrowseClicked",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 403,
+      "line": 414,
       "symbol": "OnColorButtonClicked",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 428,
+      "line": 439,
       "symbol": "OnSaveClicked",
       "type": "function"
     },
@@ -1750,97 +1718,97 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 252,
+      "line": 253,
       "symbol": "OnPickElementClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 447,
+      "line": 448,
       "symbol": "OnPickSpotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 649,
+      "line": 650,
       "symbol": "OnCopySingleClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 657,
+      "line": 658,
       "symbol": "OnEditQueryClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 674,
+      "line": 675,
       "symbol": "OnViewShotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 676,
+      "line": 677,
       "symbol": "OnRemoveClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 685,
+      "line": 686,
       "symbol": "OnFavoriteClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 718,
+      "line": 719,
       "symbol": "OnCopyFavoriteClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 726,
+      "line": 727,
       "symbol": "OnEditFavoriteQueryClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 738,
+      "line": 739,
       "symbol": "OnViewFavoriteShotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 740,
+      "line": 741,
       "symbol": "OnRemoveFavoriteClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 745,
+      "line": 746,
       "symbol": "OnCopyAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 758,
+      "line": 759,
       "symbol": "OnClearAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 773,
+      "line": 774,
       "symbol": "OnSearchClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 804,
+      "line": 805,
       "symbol": "OnClearAllClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 809,
+      "line": 810,
       "symbol": "OnCopyAllClicked",
       "type": "function"
     },
@@ -1860,7 +1828,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 390,
+      "line": 401,
       "symbol": "OnAutoCopyChanged",
       "type": "function"
     },
@@ -1872,25 +1840,25 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 649,
+      "line": 650,
       "symbol": "OnCopySingleClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 718,
+      "line": 719,
       "symbol": "OnCopyFavoriteClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 745,
+      "line": 746,
       "symbol": "OnCopyAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 809,
+      "line": 810,
       "symbol": "OnCopyAllClicked",
       "type": "function"
     }
@@ -1904,25 +1872,25 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 390,
+      "line": 401,
       "symbol": "OnAutoCopyChanged",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 395,
+      "line": 406,
       "symbol": "OnAutoCleanChanged",
       "type": "function"
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 419,
+      "line": 430,
       "symbol": "OnOpacityChanged",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 856,
+      "line": 857,
       "symbol": "OnSessionChanged",
       "type": "function"
     }
@@ -1948,7 +1916,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 428,
+      "line": 439,
       "symbol": "OnSaveClicked",
       "type": "function"
     },
@@ -1974,7 +1942,7 @@
     },
     {
       "file": "Settings/SettingsDialog.cs",
-      "line": 495,
+      "line": 507,
       "symbol": "FormatOpacity",
       "type": "function"
     }
@@ -2252,7 +2220,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 447,
+      "line": 448,
       "symbol": "OnPickSpotClicked",
       "type": "function"
     }
@@ -2404,7 +2372,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 871,
+      "line": 872,
       "symbol": "FindElement",
       "type": "function"
     }
@@ -2624,13 +2592,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 745,
+      "line": 746,
       "symbol": "OnCopyAllFavoritesClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 758,
+      "line": 759,
       "symbol": "OnClearAllFavoritesClicked",
       "type": "function"
     },
@@ -2706,7 +2674,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 773,
+      "line": 774,
       "symbol": "OnSearchClicked",
       "type": "function"
     }
@@ -2830,13 +2798,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 674,
+      "line": 675,
       "symbol": "OnViewShotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 738,
+      "line": 739,
       "symbol": "OnViewFavoriteShotClicked",
       "type": "function"
     }
@@ -3152,7 +3120,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 1004,
+      "line": 1005,
       "symbol": "OnTrayIconMouseClick",
       "type": "function"
     },
@@ -3172,7 +3140,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 990,
+      "line": 991,
       "symbol": "DisposeCurrentMenu",
       "type": "function"
     },
@@ -3294,7 +3262,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 649,
+      "line": 650,
       "symbol": "OnCopySingleClicked",
       "type": "function"
     }
@@ -3316,13 +3284,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 908,
+      "line": 909,
       "symbol": "OpenScreenshot",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 956,
+      "line": 957,
       "symbol": "RunScreenshotCleanup",
       "type": "function"
     }
@@ -3838,7 +3806,7 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 885,
+      "line": 886,
       "symbol": "PromptForQuery",
       "type": "function"
     }
@@ -3962,13 +3930,13 @@
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 676,
+      "line": 677,
       "symbol": "OnRemoveClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 740,
+      "line": 741,
       "symbol": "OnRemoveFavoriteClicked",
       "type": "function"
     }
@@ -3993,6 +3961,152 @@
       "line": 19,
       "symbol": "InspectionSession",
       "type": "class"
+    }
+  ],
+  "item": [
+    {
+      "file": "Tray/TrayMenuBuilder.cs",
+      "line": 218,
+      "symbol": "BuildFavoritesMenuItem",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayMenuBuilder.cs",
+      "line": 272,
+      "symbol": "BuildElementMenuItem",
+      "type": "function"
+    }
+  ],
+  "exit": [
+    {
+      "file": "Tray/TrayMenuBuilder.cs",
+      "line": 373,
+      "symbol": "OnExitClicked",
+      "type": "function"
+    }
+  ],
+  "settings": [
+    {
+      "file": "Settings/AppSettings.cs",
+      "line": 10,
+      "symbol": "AppSettings",
+      "type": "class"
+    },
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 14,
+      "symbol": "SettingsDialog",
+      "type": "class"
+    },
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 36,
+      "symbol": "SettingsDialog",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 199,
+      "symbol": "OnSettingsClicked",
+      "type": "function"
+    },
+    {
+      "file": "Tray/TrayApplication.cs",
+      "line": 225,
+      "symbol": "CopySettings",
+      "type": "function"
+    }
+  ],
+  "make": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 344,
+      "symbol": "MakeFieldLabel",
+      "type": "function"
+    },
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 351,
+      "symbol": "MakeHLine",
+      "type": "function"
+    }
+  ],
+  "label": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 344,
+      "symbol": "MakeFieldLabel",
+      "type": "function"
+    }
+  ],
+  "line": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 351,
+      "symbol": "MakeHLine",
+      "type": "function"
+    }
+  ],
+  "browse": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 389,
+      "symbol": "OnBrowseClicked",
+      "type": "function"
+    }
+  ],
+  "clean": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 406,
+      "symbol": "OnAutoCleanChanged",
+      "type": "function"
+    }
+  ],
+  "button": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 414,
+      "symbol": "OnColorButtonClicked",
+      "type": "function"
+    }
+  ],
+  "opacity": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 430,
+      "symbol": "OnOpacityChanged",
+      "type": "function"
+    },
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 507,
+      "symbol": "FormatOpacity",
+      "type": "function"
+    }
+  ],
+  "hex": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 509,
+      "symbol": "TryParseHexColor",
+      "type": "function"
+    }
+  ],
+  "safe": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 528,
+      "symbol": "ParseColorSafe",
+      "type": "function"
+    }
+  ],
+  "contrast": [
+    {
+      "file": "Settings/SettingsDialog.cs",
+      "line": 531,
+      "symbol": "GetContrastColor",
+      "type": "function"
     }
   ],
   "application": [
@@ -4020,13 +4134,13 @@
   "edit": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 657,
+      "line": 658,
       "symbol": "OnEditQueryClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 726,
+      "line": 727,
       "symbol": "OnEditFavoriteQueryClicked",
       "type": "function"
     }
@@ -4034,13 +4148,13 @@
   "shot": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 674,
+      "line": 675,
       "symbol": "OnViewShotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 738,
+      "line": 739,
       "symbol": "OnViewFavoriteShotClicked",
       "type": "function"
     }
@@ -4048,31 +4162,31 @@
   "favorite": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 685,
+      "line": 686,
       "symbol": "OnFavoriteClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 718,
+      "line": 719,
       "symbol": "OnCopyFavoriteClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 726,
+      "line": 727,
       "symbol": "OnEditFavoriteQueryClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 738,
+      "line": 739,
       "symbol": "OnViewFavoriteShotClicked",
       "type": "function"
     },
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 740,
+      "line": 741,
       "symbol": "OnRemoveFavoriteClicked",
       "type": "function"
     }
@@ -4080,7 +4194,7 @@
   "pressed": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 833,
+      "line": 834,
       "symbol": "OnHotkeyPressed",
       "type": "function"
     }
@@ -4088,7 +4202,7 @@
   "prompt": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 885,
+      "line": 886,
       "symbol": "PromptForQuery",
       "type": "function"
     }
@@ -4096,7 +4210,7 @@
   "open": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 908,
+      "line": 909,
       "symbol": "OpenScreenshot",
       "type": "function"
     }
@@ -4104,7 +4218,7 @@
   "description": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 939,
+      "line": 940,
       "symbol": "BuildElementDescription",
       "type": "function"
     }
@@ -4112,7 +4226,7 @@
   "run": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 956,
+      "line": 957,
       "symbol": "RunScreenshotCleanup",
       "type": "function"
     }
@@ -4120,7 +4234,7 @@
   "refresh": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 975,
+      "line": 976,
       "symbol": "RefreshTooltip",
       "type": "function"
     }
@@ -4128,7 +4242,7 @@
   "tooltip": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 975,
+      "line": 976,
       "symbol": "RefreshTooltip",
       "type": "function"
     }
@@ -4136,7 +4250,7 @@
   "current": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 990,
+      "line": 991,
       "symbol": "DisposeCurrentMenu",
       "type": "function"
     }
@@ -4144,122 +4258,8 @@
   "click": [
     {
       "file": "Tray/TrayApplication.cs",
-      "line": 1004,
+      "line": 1005,
       "symbol": "OnTrayIconMouseClick",
-      "type": "function"
-    }
-  ],
-  "item": [
-    {
-      "file": "Tray/TrayMenuBuilder.cs",
-      "line": 218,
-      "symbol": "BuildFavoritesMenuItem",
-      "type": "function"
-    },
-    {
-      "file": "Tray/TrayMenuBuilder.cs",
-      "line": 272,
-      "symbol": "BuildElementMenuItem",
-      "type": "function"
-    }
-  ],
-  "exit": [
-    {
-      "file": "Tray/TrayMenuBuilder.cs",
-      "line": 373,
-      "symbol": "OnExitClicked",
-      "type": "function"
-    }
-  ],
-  "make": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 333,
-      "symbol": "MakeFieldLabel",
-      "type": "function"
-    },
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 340,
-      "symbol": "MakeHLine",
-      "type": "function"
-    }
-  ],
-  "label": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 333,
-      "symbol": "MakeFieldLabel",
-      "type": "function"
-    }
-  ],
-  "line": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 340,
-      "symbol": "MakeHLine",
-      "type": "function"
-    }
-  ],
-  "browse": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 378,
-      "symbol": "OnBrowseClicked",
-      "type": "function"
-    }
-  ],
-  "clean": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 395,
-      "symbol": "OnAutoCleanChanged",
-      "type": "function"
-    }
-  ],
-  "button": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 403,
-      "symbol": "OnColorButtonClicked",
-      "type": "function"
-    }
-  ],
-  "opacity": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 419,
-      "symbol": "OnOpacityChanged",
-      "type": "function"
-    },
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 495,
-      "symbol": "FormatOpacity",
-      "type": "function"
-    }
-  ],
-  "hex": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 497,
-      "symbol": "TryParseHexColor",
-      "type": "function"
-    }
-  ],
-  "safe": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 516,
-      "symbol": "ParseColorSafe",
-      "type": "function"
-    }
-  ],
-  "contrast": [
-    {
-      "file": "Settings/SettingsDialog.cs",
-      "line": 519,
-      "symbol": "GetContrastColor",
       "type": "function"
     }
   ]

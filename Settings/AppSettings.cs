@@ -63,6 +63,13 @@ namespace UIInspector.Settings
         /// </summary>
         public int CleanAfterHours { get; set; } = 24;
 
+        /// <summary>
+        /// When true, "Remove" and "Clear All" on captured elements also delete
+        /// the screenshot files. When false the files stay on disk until the
+        /// auto-clean routine ages them out. Favorites always delete their copies.
+        /// </summary>
+        public bool DeleteScreenshotsOnClear { get; set; } = true;
+
         // =====================================================================
         // Startup behaviour
         // =====================================================================
