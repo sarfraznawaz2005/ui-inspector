@@ -716,7 +716,7 @@
     },
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 311,
+      "line": 318,
       "symbol": "BuildHeaderText",
       "type": "function"
     },
@@ -1096,7 +1096,7 @@
     },
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 270,
+      "line": 277,
       "symbol": "ApplyPlaceholder",
       "type": "function"
     },
@@ -1346,7 +1346,7 @@
     },
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 32,
+      "line": 39,
       "symbol": "QueryDialog",
       "type": "function"
     },
@@ -1396,7 +1396,7 @@
     },
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 32,
+      "line": 39,
       "symbol": "QueryDialog",
       "type": "function"
     },
@@ -1416,7 +1416,7 @@
   "auto": [
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 176,
+      "line": 183,
       "symbol": "AutoGrowTextBox",
       "type": "function"
     },
@@ -1448,13 +1448,13 @@
   "box": [
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 176,
+      "line": 183,
       "symbol": "AutoGrowTextBox",
       "type": "function"
     },
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 252,
+      "line": 259,
       "symbol": "OnTextBoxKeyDown",
       "type": "function"
     },
@@ -1468,7 +1468,7 @@
   "key": [
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 252,
+      "line": 259,
       "symbol": "OnTextBoxKeyDown",
       "type": "function"
     },
@@ -1482,7 +1482,7 @@
   "down": [
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 252,
+      "line": 259,
       "symbol": "OnTextBoxKeyDown",
       "type": "function"
     },
@@ -1502,7 +1502,7 @@
   "load": [
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 321,
+      "line": 328,
       "symbol": "LoadAppIcon",
       "type": "function"
     },
@@ -1534,7 +1534,7 @@
   "app": [
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 321,
+      "line": 328,
       "symbol": "LoadAppIcon",
       "type": "function"
     },
@@ -1554,7 +1554,7 @@
   "icon": [
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 321,
+      "line": 328,
       "symbol": "LoadAppIcon",
       "type": "function"
     },
@@ -2046,7 +2046,7 @@
     },
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 216,
+      "line": 223,
       "symbol": "CenterOnScreen",
       "type": "function"
     },
@@ -2254,7 +2254,7 @@
   "size": [
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 146,
+      "line": 153,
       "symbol": "Size",
       "type": "function"
     },
@@ -2265,38 +2265,10 @@
       "type": "function"
     }
   ],
-  "grow": [
-    {
-      "file": "Picker/QueryDialog.cs",
-      "line": 176,
-      "symbol": "AutoGrowTextBox",
-      "type": "function"
-    }
-  ],
-  "text": [
-    {
-      "file": "Picker/QueryDialog.cs",
-      "line": 176,
-      "symbol": "AutoGrowTextBox",
-      "type": "function"
-    },
-    {
-      "file": "Picker/QueryDialog.cs",
-      "line": 252,
-      "symbol": "OnTextBoxKeyDown",
-      "type": "function"
-    },
-    {
-      "file": "Picker/QueryDialog.cs",
-      "line": 311,
-      "symbol": "BuildHeaderText",
-      "type": "function"
-    }
-  ],
   "center": [
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 216,
+      "line": 223,
       "symbol": "CenterOnScreen",
       "type": "function"
     },
@@ -2310,7 +2282,7 @@
   "placeholder": [
     {
       "file": "Picker/QueryDialog.cs",
-      "line": 270,
+      "line": 277,
       "symbol": "ApplyPlaceholder",
       "type": "function"
     },
@@ -2318,14 +2290,6 @@
       "file": "Search/SearchWindow.cs",
       "line": 177,
       "symbol": "ApplyPlaceholder",
-      "type": "function"
-    }
-  ],
-  "header": [
-    {
-      "file": "Picker/QueryDialog.cs",
-      "line": 311,
-      "symbol": "BuildHeaderText",
       "type": "function"
     }
   ],
@@ -4260,6 +4224,42 @@
       "file": "Tray/TrayApplication.cs",
       "line": 1005,
       "symbol": "OnTrayIconMouseClick",
+      "type": "function"
+    }
+  ],
+  "grow": [
+    {
+      "file": "Picker/QueryDialog.cs",
+      "line": 183,
+      "symbol": "AutoGrowTextBox",
+      "type": "function"
+    }
+  ],
+  "text": [
+    {
+      "file": "Picker/QueryDialog.cs",
+      "line": 183,
+      "symbol": "AutoGrowTextBox",
+      "type": "function"
+    },
+    {
+      "file": "Picker/QueryDialog.cs",
+      "line": 259,
+      "symbol": "OnTextBoxKeyDown",
+      "type": "function"
+    },
+    {
+      "file": "Picker/QueryDialog.cs",
+      "line": 318,
+      "symbol": "BuildHeaderText",
+      "type": "function"
+    }
+  ],
+  "header": [
+    {
+      "file": "Picker/QueryDialog.cs",
+      "line": 318,
+      "symbol": "BuildHeaderText",
       "type": "function"
     }
   ]

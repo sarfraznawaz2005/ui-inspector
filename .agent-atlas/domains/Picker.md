@@ -59,14 +59,14 @@
 - `QueryDialog` (line 19)
 
 **Functions:**
-- `QueryDialog` (line 32)
-- `Size` (line 146)
-- `AutoGrowTextBox` (line 176)
-- `CenterOnScreen` (line 216)
-- `OnTextBoxKeyDown` (line 252)
-- `ApplyPlaceholder` (line 270)
-- `BuildHeaderText` (line 311)
-- `LoadAppIcon` (line 321)
+- `QueryDialog` (line 39)
+- `Size` (line 153)
+- `AutoGrowTextBox` (line 183)
+- `CenterOnScreen` (line 223)
+- `OnTextBoxKeyDown` (line 259)
+- `ApplyPlaceholder` (line 277)
+- `BuildHeaderText` (line 318)
+- `LoadAppIcon` (line 328)
 
 
 ### `Picker/SpotPicker.cs`

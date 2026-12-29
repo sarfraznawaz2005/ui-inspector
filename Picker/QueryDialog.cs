@@ -25,9 +25,16 @@ namespace UIInspector.Picker
         private bool _layoutReady;    // true after constructor finishes
 
         /// <summary>
-        /// The text the user entered. Empty when the dialog was skipped.
+        /// The text the user entered, or empty if they entered nothing.
+        /// Captured while the dialog is closing: the text box loses focus after that,
+        /// which puts the placeholder back into <see cref="TextBox.Text"/>.
         /// </summary>
-        public string QueryText => _queryTextBox.Text;
+        public string QueryText { get; private set; } = string.Empty;
+
+        private const string PlaceholderText = "Describe what this element does...";
+
+        /// <summary>Stands in for the placeholder should it ever be read as user input.</summary>
+        private const string PlaceholderLeakText = "Check that!";
 
         public QueryDialog(string controlType, string name, string automationId, string existingQuery, bool isEdit = false)
         {
@@ -105,7 +112,7 @@ namespace UIInspector.Picker
             };
             _queryTextBox.KeyDown += OnTextBoxKeyDown;
             _queryTextBox.TextChanged += (_, _) => AutoGrowTextBox(y, singleLineH, maxTextBoxH, pad, btnH);
-            ApplyPlaceholder(_queryTextBox, "Describe what this element does...");
+            ApplyPlaceholder(_queryTextBox, PlaceholderText);
             Controls.Add(_queryTextBox);
 
             // ── Buttons (positioned below textbox, move as it grows) ──
@@ -296,11 +303,11 @@ namespace UIInspector.Picker
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (DialogResult == DialogResult.OK &&
-                _queryTextBox.ForeColor == PlaceholderColor)
-            {
-                _queryTextBox.Text = string.Empty;
-            }
+            string text = _queryTextBox.ForeColor == PlaceholderColor
+                ? string.Empty
+                : _queryTextBox.Text;
+
+            QueryText = text.Trim() == PlaceholderText ? PlaceholderLeakText : text;
             base.OnFormClosing(e);
         }
 
